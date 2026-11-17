@@ -1,5 +1,6 @@
 import UIKit
 import EventKit
+import PhotosUI
 import FirebaseAuth
 
 class SettingsViewController: UIViewController {
@@ -16,9 +17,16 @@ class SettingsViewController: UIViewController {
     private var pet = Pet()
     private var settings = UserSettings()
     private var connections = Connections()
+    private var profileImage: UIImage?  // already cropped to a circle for display
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        avatarImageView.isUserInteractionEnabled = true
+        avatarImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(avatarTapped)))
+        avatarImageView.isAccessibilityElement = true
+        avatarImageView.accessibilityLabel = "Profile picture"
+        avatarImageView.accessibilityHint = "Double tap to choose a photo"
+        avatarImageView.accessibilityTraits = .button
         Theme.style(input: usernameField)
         Theme.style(primaryButton: dogButton)
         Theme.style(primaryButton: catButton)
@@ -33,6 +41,14 @@ class SettingsViewController: UIViewController {
             darkModeSwitch.isOn = settings.darkMode
             connections = profile.connections
             calendarSyncSwitch.isOn = connections.calendarConnected
+            if let photoURL = profile.photoURL {
+                // Separate task so a slow image download does not hold up the rest.
+                Task {
+                    guard let image = await ProfilePhotoService.fetch(photoURL) else { return }
+                    profileImage = ProfilePhotoService.square(image, circular: true)
+                    updateAvatar()
+                }
+            }
         }
         if let fetched = try? await petRepository.fetchPet(uid: uid) {
             pet = fetched
@@ -42,11 +58,41 @@ class SettingsViewController: UIViewController {
 
     private func updateAvatar() {
         let symbolName = pet.type == "cat" ? "cat.fill" : "dog.fill"
-        avatarImageView.image = UIImage(systemName: symbolName)
+        avatarImageView.image = profileImage ?? UIImage(systemName: symbolName)
         dogButton.isSelected = pet.type != "cat"
         catButton.isSelected = pet.type == "cat"
         dogButton.alpha = pet.type == "cat" ? 0.5 : 1.0
         catButton.alpha = pet.type == "cat" ? 1.0 : 0.5
+    }
+
+    @objc private func avatarTapped() {
+        var config = PHPickerConfiguration()
+        config.filter = .images
+        let picker = PHPickerViewController(configuration: config)
+        picker.delegate = self
+        present(picker, animated: true)
+    }
+
+    private func setProfilePhoto(_ image: UIImage) async {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let previous = profileImage
+        let square = ProfilePhotoService.square(image)
+        profileImage = ProfilePhotoService.square(square, circular: true)
+        updateAvatar()
+        do {
+            let photoURL = try await ProfilePhotoService.upload(square)
+            try await userRepository.updatePhotoURL(uid: uid, photoURL: photoURL)
+        } catch {
+            profileImage = previous
+            updateAvatar()
+            let alert = UIAlertController(
+                title: "Upload Failed",
+                message: "Your profile picture could not be saved. Please try again.",
+                preferredStyle: .alert
+            )
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            present(alert, animated: true)
+        }
     }
 
     @IBAction func saveUsernameTapped(_ sender: Any) {
@@ -114,5 +160,17 @@ class SettingsViewController: UIViewController {
         })
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
         present(alert, animated: true)
+    }
+}
+
+extension SettingsViewController: PHPickerViewControllerDelegate {
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true)
+        guard let provider = results.first?.itemProvider,
+              provider.canLoadObject(ofClass: UIImage.self) else { return }
+        provider.loadObject(ofClass: UIImage.self) { [weak self] object, _ in
+            guard let image = object as? UIImage else { return }
+            Task { @MainActor in await self?.setProfilePhoto(image) }
+        }
     }
 }

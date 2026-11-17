@@ -13,3 +13,7 @@ it will mainly just be fixing bugs and polishing things up. We also need to get 
 as that proved to be more challenging than expected, so it is being pushed to final release. We have
 been given code to do so, but it is taking more time to implement than expected.
 
+Update: profile pictures are now implemented. Tapping the avatar in Settings lets you pick a photo,
+which is uploaded to UTCS web space by `server/upload.php` (deployed to `~wyatt/public_html/eoy/`)
+and its URL is saved in the user's Firestore `photoURL` field.
+

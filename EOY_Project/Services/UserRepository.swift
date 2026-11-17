@@ -39,4 +39,8 @@ struct UserRepository {
     func updateProfile(uid: String, displayName: String) async throws {
         try await db.collection("users").document(uid).setData(["displayName": displayName], merge: true)
     }
+
+    func updatePhotoURL(uid: String, photoURL: String) async throws {
+        try await db.collection("users").document(uid).setData(["photoURL": photoURL], merge: true)
+    }
 }
