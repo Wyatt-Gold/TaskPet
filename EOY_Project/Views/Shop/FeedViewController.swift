@@ -59,14 +59,18 @@ class FeedViewController: UIViewController {
     }
     
     @IBAction func foodButtonPressed(_ sender: Any) {
+        guard foodCount > 0 else {
+            return makePopup(popupTitle: "Not enough food!", popupMessage: "Visit the store to get more.")
+        }
         let controller = UIAlertController(
             title: "Feed your pet?",
-            message: "This will increase your pets energy!",
+            message: "This will increase your pet's energy!",
             preferredStyle: .alert)
 
         let yesAction = UIAlertAction(title: "Yes", style: .default) { alert in
             if (self.foodCount > 0) {
                 self.pet.foodCount -= 1
+                self.pet.energy = min(self.pet.energy + 15, 100)
                 self.refreshLabels()
                 self.persistPet()
             } else {
@@ -82,14 +86,18 @@ class FeedViewController: UIViewController {
     }
     
     @IBAction func waterButtonPressed(_ sender: Any) {
+        guard waterCount > 0 else {
+            return makePopup(popupTitle: "Not enough water!", popupMessage: "Visit the store to get more.")
+        }
         let controller = UIAlertController(
             title: "Give your pet water?",
-            message: "This will increase your pets energy!",
+            message: "This will increase your pet's energy!",
             preferredStyle: .alert)
 
         let yesAction = UIAlertAction(title: "Yes", style: .default) { alert in
             if (self.waterCount > 0) {
                 self.pet.waterCount -= 1
+                self.pet.energy = min(self.pet.energy + 10, 100)
                 self.refreshLabels()
                 self.persistPet()
             } else {

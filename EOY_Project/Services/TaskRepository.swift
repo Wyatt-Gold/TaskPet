@@ -5,7 +5,7 @@ struct TaskRepository {
 
     func fetchTasks(uid: String) async throws -> [TaskItem] {
         let snapshot = try await db.collection("users").document(uid).collection("tasks").getDocuments()
-        return try snapshot.documents.map { try $0.data(as: TaskItem.self) }
+        return snapshot.documents.compactMap { try? $0.data(as: TaskItem.self) }
     }
 
     func addTask(uid: String, task: TaskItem) async throws {

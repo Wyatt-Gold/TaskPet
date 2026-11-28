@@ -35,6 +35,12 @@ class BathViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        soapImageView.superview?.layer.cornerRadius = 18
+        // "Get soap" tile had no action; send it to the shop like "Buy more".
+        getSoapButton.addAction(UIAction { [weak self] _ in
+            self?.buyMoreButton.sendActions(for: .touchUpInside)
+        }, for: .touchUpInside)
+
         cleanlinessProgressView.progress = 0
         cleanlinessPercentageLabel.text = "--%"
         bathInstructionLabel.text = "Loading your pet..."

@@ -8,6 +8,8 @@ struct DailyStatsRepository {
 
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter
     }()
@@ -36,10 +38,7 @@ struct DailyStatsRepository {
         let allClosed = stats.ringsClosed.walk && stats.ringsClosed.tasks && stats.ringsClosed.care
         if allClosed && stats.bonusPointsEarned == 0 {
             stats.bonusPointsEarned = Self.dailyBonusPoints
-            if var pet = try? await petRepository.fetchPet(uid: uid) {
-                pet.points += Self.dailyBonusPoints
-                try? await petRepository.updatePet(uid: uid, pet: pet)
-            }
+            try? await petRepository.addPoints(uid: uid, Self.dailyBonusPoints)
         }
         try? await updateToday(uid: uid, stats: stats)
     }

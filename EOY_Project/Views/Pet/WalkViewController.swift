@@ -43,6 +43,8 @@ class WalkViewController: UIViewController {
         super.viewDidLoad()
         updatePedometerStatus(isAvailable: false)
         
+        stepsCardView.layer.cornerRadius = 18
+        stepsCardView.layer.masksToBounds = true
         happinessCardView.layer.cornerRadius = 18
         happinessCardView.layer.masksToBounds = true
 

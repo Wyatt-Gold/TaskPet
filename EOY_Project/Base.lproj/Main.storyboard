@@ -426,7 +426,7 @@
                                         <color key="textColor" name="PrimaryTeal"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Increases your pets energy!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bAa-ky-wKj">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Increases your pet's energy!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bAa-ky-wKj">
                                         <rect key="frame" x="125" y="36" width="130" height="50"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -472,7 +472,7 @@
                                         <color key="textColor" name="SecondaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Increases your pets cleanliness!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c0L-Mq-8Ed">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Increases your pet's cleanliness!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c0L-Mq-8Ed">
                                         <rect key="frame" x="125" y="31" width="128" height="55"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="15"/>
@@ -539,7 +539,7 @@
                                         <color key="textColor" name="SecondaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Increases your pets energy!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ejd-J5-zlV">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Increases your pet's energy!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ejd-J5-zlV">
                                         <rect key="frame" x="125" y="31" width="131" height="56"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="15"/>
@@ -623,44 +623,20 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="t98-eY-8Ay">
-                                <rect key="frame" x="358" y="284" width="35" height="35"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="+"/>
-                                <connections>
-                                    <segue destination="9Sk-fK-l1B" kind="presentation" identifier="AddTaskSegue" id="Rj4-hk-DzN"/>
-                                </connections>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HM-SIGNOUTBTN">
-                                <rect key="frame" x="190" y="82" width="166.33333333333337" height="44"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="44" id="HM-SIGNOUTBTNH"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                <state key="normal" title="Sign Out">
-                                    <color key="titleColor" name="PrimaryTeal"/>
-                                </state>
-                                <connections>
-                                    <action selector="signOutTapped:" destination="HM-VC" eventType="touchUpInside" id="HM-A1"/>
-                                </connections>
-                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="HM-SA"/>
                         <color key="backgroundColor" name="AppBackground"/>
                         <constraints>
                             <constraint firstItem="yw3-bv-GbM" firstAttribute="leading" secondItem="HM-SA" secondAttribute="leading" id="C2G-Gg-qda"/>
-                            <constraint firstItem="HM-SA" firstAttribute="trailing" secondItem="HM-SIGNOUTBTN" secondAttribute="trailing" constant="36.670000000000002" id="NKl-YY-lOh"/>
-                            <constraint firstItem="HM-SIGNOUTBTN" firstAttribute="top" secondItem="HM-V" secondAttribute="top" constant="82" id="OAx-F2-kmr"/>
-                            <constraint firstAttribute="bottom" secondItem="yw3-bv-GbM" secondAttribute="bottom" constant="50" id="QCh-a4-OcV"/>
-                            <constraint firstItem="HM-SIGNOUTBTN" firstAttribute="leading" secondItem="HM-SA" secondAttribute="leading" constant="190" id="Vyf-CK-H0u"/>
+                            <constraint firstAttribute="bottom" secondItem="yw3-bv-GbM" secondAttribute="bottom" constant="0" id="QCh-a4-OcV"/>
                             <constraint firstItem="yw3-bv-GbM" firstAttribute="trailing" secondItem="HM-SA" secondAttribute="trailing" id="Y9k-BW-2Me"/>
-                            <constraint firstItem="yw3-bv-GbM" firstAttribute="top" secondItem="HM-SA" secondAttribute="top" constant="202" id="oNH-hL-joS"/>
+                            <constraint firstItem="yw3-bv-GbM" firstAttribute="top" secondItem="HM-SA" secondAttribute="top" constant="0" id="oNH-hL-joS"/>
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Tasks" image="star" catalog="system" id="HM-TBI"/>
                     <connections>
                         <outlet property="tableview" destination="yw3-bv-GbM" id="wuD-mv-THd"/>
+                        <segue destination="9Sk-fK-l1B" kind="presentation" identifier="AddTaskSegue" id="Rj4-hk-DzN"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="HM-FR" sceneMemberID="firstResponder"/>
@@ -903,16 +879,6 @@
                                 <color key="textColor" name="PrimaryText"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fgs-vZ-eqE">
-                                <rect key="frame" x="21" y="631" width="350" height="58"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </view>
-                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4P2-jp-vhH">
-                                <rect key="frame" x="21" y="707" width="350" height="58"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </view>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vev-uZ-wXN">
                                 <rect key="frame" x="139" y="506" width="115" height="63"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -936,6 +902,8 @@
                     <navigationItem key="navigationItem" id="xJL-Aw-0ze"/>
                     <connections>
                         <outlet property="bathButton" destination="fb1-O3-ehg" id="uPE-7Q-MHx"/>
+                        <outlet property="todayTasksLabel" destination="Bye-LQ-Mdr" id="PT-TODAYLBL"/>
+                        <outlet property="dayLabel" destination="cZi-ab-aLF" id="PT-DAYLBL"/>
                         <outlet property="cleanlinessLabel" destination="nXv-AD-WNN" id="16T-hK-R4r"/>
                         <outlet property="cleanlinessProgressView" destination="kjM-HK-raz" id="yD7-PR-rii"/>
                         <outlet property="energyLabel" destination="FX5-3T-DBD" id="kfm-1s-7lC"/>
@@ -1019,7 +987,7 @@
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-DOGBTN">
                                                 <rect key="frame" x="0.0" y="0.0" width="166.66666666666666" height="52"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="52" id="ST-DOGBTNH"/>
+                                                    <constraint firstAttribute="height" constant="110" id="ST-DOGBTNH"/>
                                                 </constraints>
                                                 <state key="normal" title="Dog" image="dog.fill" catalog="system"/>
                                                 <connections>
@@ -1029,7 +997,7 @@
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-CATBTN">
                                                 <rect key="frame" x="178.66666666666663" y="0.0" width="166.33333333333337" height="52"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="52" id="ST-CATBTNH"/>
+                                                    <constraint firstAttribute="height" constant="110" id="ST-CATBTNH"/>
                                                 </constraints>
                                                 <state key="normal" title="Cat" image="cat.fill" catalog="system"/>
                                                 <connections>
@@ -1128,95 +1096,21 @@
                                             </view>
                                         </subviews>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="240" id="RI-RINGBOX-H"/>
+                                            <constraint firstAttribute="height" constant="300" id="RI-RINGBOX-H"/>
                                             <constraint firstItem="RI-WALKRING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-WALKRING-CX"/>
                                             <constraint firstItem="RI-WALKRING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-WALKRING-CY"/>
-                                            <constraint firstItem="RI-WALKRING" firstAttribute="width" constant="220" id="RI-WALKRING-W"/>
-                                            <constraint firstItem="RI-WALKRING" firstAttribute="height" constant="220" id="RI-WALKRING-H"/>
+                                            <constraint firstItem="RI-WALKRING" firstAttribute="width" constant="260" id="RI-WALKRING-W"/>
+                                            <constraint firstItem="RI-WALKRING" firstAttribute="height" constant="260" id="RI-WALKRING-H"/>
                                             <constraint firstItem="RI-TASKSRING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-TASKSRING-CX"/>
                                             <constraint firstItem="RI-TASKSRING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-TASKSRING-CY"/>
-                                            <constraint firstItem="RI-TASKSRING" firstAttribute="width" constant="160" id="RI-TASKSRING-W"/>
-                                            <constraint firstItem="RI-TASKSRING" firstAttribute="height" constant="160" id="RI-TASKSRING-H"/>
+                                            <constraint firstItem="RI-TASKSRING" firstAttribute="width" constant="196" id="RI-TASKSRING-W"/>
+                                            <constraint firstItem="RI-TASKSRING" firstAttribute="height" constant="196" id="RI-TASKSRING-H"/>
                                             <constraint firstItem="RI-CARERING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-CARERING-CX"/>
                                             <constraint firstItem="RI-CARERING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-CARERING-CY"/>
-                                            <constraint firstItem="RI-CARERING" firstAttribute="width" constant="100" id="RI-CARERING-W"/>
-                                            <constraint firstItem="RI-CARERING" firstAttribute="height" constant="100" id="RI-CARERING-H"/>
+                                            <constraint firstItem="RI-CARERING" firstAttribute="width" constant="132" id="RI-CARERING-W"/>
+                                            <constraint firstItem="RI-CARERING" firstAttribute="height" constant="132" id="RI-CARERING-H"/>
                                         </constraints>
                                     </view>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="RI-LEGEND">
-                                        <rect key="frame" x="0.0" y="256" width="345" height="86"/>
-                                        <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="RI-WALKROW">
-                                                <rect key="frame" x="0.0" y="0.0" width="345" height="22"/>
-                                                <subviews>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-WALKDOT">
-                                                        <rect key="frame" x="0.0" y="4" width="14" height="14"/>
-                                                        <color key="backgroundColor" name="PrimaryTeal"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="width" constant="14" id="RI-WALKDOT-W"/>
-                                                            <constraint firstAttribute="height" constant="14" id="RI-WALKDOT-H"/>
-                                                        </constraints>
-                                                    </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Walk" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI-WALKLABEL">
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <color key="textColor" name="PrimaryText"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI-WALKPCT">
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <color key="textColor" name="SecondaryText"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
-                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="RI-TASKSROW">
-                                                <rect key="frame" x="0.0" y="30" width="345" height="22"/>
-                                                <subviews>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-TASKSDOT">
-                                                        <rect key="frame" x="0.0" y="4" width="14" height="14"/>
-                                                        <color key="backgroundColor" red="1.0" green="0.584" blue="0.0" alpha="1.0" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="width" constant="14" id="RI-TASKSDOT-W"/>
-                                                            <constraint firstAttribute="height" constant="14" id="RI-TASKSDOT-H"/>
-                                                        </constraints>
-                                                    </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tasks" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI-TASKSLABEL">
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <color key="textColor" name="PrimaryText"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI-TASKSPCT">
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <color key="textColor" name="SecondaryText"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
-                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="RI-CAREROW">
-                                                <rect key="frame" x="0.0" y="60" width="345" height="22"/>
-                                                <subviews>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-CAREDOT">
-                                                        <rect key="frame" x="0.0" y="4" width="14" height="14"/>
-                                                        <color key="backgroundColor" red="0.0" green="0.478" blue="1.0" alpha="1.0" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="width" constant="14" id="RI-CAREDOT-W"/>
-                                                            <constraint firstAttribute="height" constant="14" id="RI-CAREDOT-H"/>
-                                                        </constraints>
-                                                    </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Care" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI-CARELABEL">
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <color key="textColor" name="PrimaryText"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI-CAREPCT">
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <color key="textColor" name="SecondaryText"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
-                                        </subviews>
-                                    </stackView>
                                 </subviews>
                             </stackView>
                         </subviews>
@@ -1233,12 +1127,6 @@
                         <outlet property="careRingView" destination="RI-CARERING" id="RI-O1"/>
                         <outlet property="tasksRingView" destination="RI-TASKSRING" id="RI-O2"/>
                         <outlet property="walkRingView" destination="RI-WALKRING" id="RI-O3"/>
-                        <outlet property="carePercentLabel" destination="RI-CAREPCT" id="RI-O4"/>
-                        <outlet property="tasksPercentLabel" destination="RI-TASKSPCT" id="RI-O5"/>
-                        <outlet property="walkPercentLabel" destination="RI-WALKPCT" id="RI-O6"/>
-                        <outlet property="careDotView" destination="RI-CAREDOT" id="RI-O7"/>
-                        <outlet property="tasksDotView" destination="RI-TASKSDOT" id="RI-O8"/>
-                        <outlet property="walkDotView" destination="RI-WALKDOT" id="RI-O9"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="RI-FR" sceneMemberID="firstResponder"/>
@@ -1358,7 +1246,7 @@
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Feed your pet to increase it's energy!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WbO-XE-oUW">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Feed your pet to increase its energy!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WbO-XE-oUW">
                                 <rect key="frame" x="53" y="177" width="287" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>

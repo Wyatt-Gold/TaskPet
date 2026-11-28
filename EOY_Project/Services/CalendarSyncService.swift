@@ -13,13 +13,26 @@ struct CalendarSyncService {
         }
         guard let existingTasks = try? await taskRepository.fetchTasks(uid: uid) else { return }
 
-        let events = fetchUpcomingEvents()
-        let calendarTasks = Dictionary(uniqueKeysWithValues:
-            existingTasks.compactMap { task in task.calendarEventID.map { ($0, task) } })
-        let eventIDs = Set(events.map(\.eventIdentifier))
+        // Repeating events give every occurrence the same eventIdentifier, so the key also
+        // includes the start time. Keeping only the first occurrence per key guards duplicates.
+        var events: [String: EKEvent] = [:]
+        for event in fetchUpcomingEvents() where events[key(for: event)] == nil {
+            events[key(for: event)] = event
+        }
 
-        for event in events {
-            if var task = calendarTasks[event.eventIdentifier] {
+        // Duplicate tasks for one key (left by an older sync) used to crash here; keep one, delete the rest.
+        var calendarTasks: [String: TaskItem] = [:]
+        for task in existingTasks {
+            guard let eventID = task.calendarEventID else { continue }
+            if calendarTasks[eventID] == nil {
+                calendarTasks[eventID] = task
+            } else if let id = task.id {
+                try? await taskRepository.deleteTask(uid: uid, taskId: id)
+            }
+        }
+
+        for (eventKey, event) in events {
+            if var task = calendarTasks[eventKey] {
                 guard task.title != event.title || task.dueDate?.dateValue() != event.startDate else { continue }
                 task.title = event.title ?? task.title
                 task.dueDate = Timestamp(date: event.startDate)
@@ -31,13 +44,13 @@ struct CalendarSyncService {
                     priority: "medium",
                     pointsAwarded: 20,
                     source: "calendar",
-                    calendarEventID: event.eventIdentifier
+                    calendarEventID: eventKey
                 )
                 try? await taskRepository.addTask(uid: uid, task: task)
             }
         }
 
-        for (eventID, task) in calendarTasks where !eventIDs.contains(eventID) {
+        for (eventID, task) in calendarTasks where events[eventID] == nil {
             if let id = task.id { try? await taskRepository.deleteTask(uid: uid, taskId: id) }
         }
     }
@@ -50,11 +63,18 @@ struct CalendarSyncService {
         try? await userRepository.updateConnections(uid: uid, connections: connections)
     }
 
+    private func key(for event: EKEvent) -> String {
+        "\(event.eventIdentifier ?? "")|\(Int(event.startDate.timeIntervalSince1970))"
+    }
+
+    // Two weeks ahead, so repeating events do not flood the task list.
     private func fetchUpcomingEvents() -> [EKEvent] {
         let calendar = Calendar.current
         let start = calendar.date(byAdding: .day, value: -1, to: Date())!
-        let end = calendar.date(byAdding: .day, value: 365, to: Date())!
+        let end = calendar.date(byAdding: .day, value: 14, to: Date())!
         let predicate = eventStore.predicateForEvents(withStart: start, end: end, calendars: nil)
+        // Holiday (subscribed) and birthday calendars are not things to do, so they never become tasks.
         return eventStore.events(matching: predicate)
+            .filter { $0.calendar.type != .subscription && $0.calendar.type != .birthday }
     }
 }

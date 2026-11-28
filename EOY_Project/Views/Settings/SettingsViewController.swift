@@ -27,9 +27,11 @@ class SettingsViewController: UIViewController {
         avatarImageView.accessibilityLabel = "Profile picture"
         avatarImageView.accessibilityHint = "Double tap to choose a photo"
         avatarImageView.accessibilityTraits = .button
+        styleAvatar()
+        addSignOutButton()
         Theme.style(input: usernameField)
-        Theme.style(primaryButton: dogButton)
-        Theme.style(primaryButton: catButton)
+        stylePetCard(dogButton, title: "Dog", symbol: "dog.fill")
+        stylePetCard(catButton, title: "Cat", symbol: "cat.fill")
         Task { await loadData() }
     }
 
@@ -56,13 +58,129 @@ class SettingsViewController: UIViewController {
         }
     }
 
+    // Circle outline plus a pencil badge so it is clear the avatar can be tapped to edit.
+    private func styleAvatar() {
+        avatarImageView.layer.cornerRadius = 40
+        avatarImageView.layer.borderWidth = 3
+        avatarImageView.layer.borderColor = Theme.Colors.primaryTeal.cgColor
+        avatarImageView.backgroundColor = .secondarySystemBackground
+
+        let badge = UIImageView(image: UIImage(systemName: "pencil",
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: 12, weight: .bold)))
+        badge.tintColor = .white
+        badge.backgroundColor = Theme.Colors.primaryTeal
+        badge.contentMode = .center
+        badge.layer.cornerRadius = 13
+        badge.layer.borderWidth = 2
+        badge.layer.borderColor = Theme.Colors.background.cgColor
+        // CGColors do not follow light/dark changes on their own.
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (vc: SettingsViewController, _) in
+            vc.avatarImageView.layer.borderColor = Theme.Colors.primaryTeal.cgColor
+            badge.layer.borderColor = Theme.Colors.background.cgColor
+        }
+        badge.isUserInteractionEnabled = true
+        badge.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(avatarTapped)))
+        badge.isAccessibilityElement = false
+        badge.translatesAutoresizingMaskIntoConstraints = false
+
+        // The settings stack stretches its rows to full width, which would turn the circle into a pill.
+        // Wrap the avatar in a full-width container and center it there instead.
+        guard let stack = avatarImageView.superview as? UIStackView,
+              let index = stack.arrangedSubviews.firstIndex(of: avatarImageView) else { return }
+        let container = UIView()
+        stack.insertArrangedSubview(container, at: index)
+        container.addSubview(avatarImageView)
+        // Badge lives in the container, since the avatar clips its own subviews to the circle.
+        container.addSubview(badge)
+        NSLayoutConstraint.activate([
+            avatarImageView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            avatarImageView.topAnchor.constraint(equalTo: container.topAnchor),
+            avatarImageView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            badge.widthAnchor.constraint(equalToConstant: 26),
+            badge.heightAnchor.constraint(equalToConstant: 26),
+            badge.trailingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 2),
+            badge.bottomAnchor.constraint(equalTo: avatarImageView.bottomAnchor, constant: 2),
+        ])
+    }
+
     private func updateAvatar() {
         let symbolName = pet.type == "cat" ? "cat.fill" : "dog.fill"
-        avatarImageView.image = profileImage ?? UIImage(systemName: symbolName)
+        // Photo fills the circle; the fallback symbol sits inset so it does not touch the outline.
+        avatarImageView.contentMode = profileImage == nil ? .center : .scaleAspectFill
+        avatarImageView.image = profileImage ?? UIImage(systemName: symbolName,
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: 34))
         dogButton.isSelected = pet.type != "cat"
         catButton.isSelected = pet.type == "cat"
-        dogButton.alpha = pet.type == "cat" ? 0.5 : 1.0
-        catButton.alpha = pet.type == "cat" ? 1.0 : 0.5
+    }
+
+    // Capsule button in the top-right, lined up with the "Settings" title.
+    private func addSignOutButton() {
+        guard let stack = view.subviews.compactMap({ $0 as? UIStackView }).first,
+              let title = stack.arrangedSubviews.first else { return }
+        var config = UIButton.Configuration.tinted()
+        config.title = "Sign Out"
+        config.image = UIImage(systemName: "rectangle.portrait.and.arrow.right")
+        config.imagePadding = 6
+        config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)
+        config.cornerStyle = .capsule
+        config.baseBackgroundColor = Theme.Colors.primaryTeal
+        config.baseForegroundColor = Theme.Colors.primaryTeal
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attrs in
+            var attrs = attrs
+            attrs.font = Theme.Fonts.bold(size: 15)
+            return attrs
+        }
+        let button = UIButton(configuration: config, primaryAction: UIAction { [weak self] _ in self?.signOut() })
+        button.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(button)
+        NSLayoutConstraint.activate([
+            button.centerYAnchor.constraint(equalTo: title.centerYAnchor),
+            button.trailingAnchor.constraint(equalTo: stack.trailingAnchor),
+            button.heightAnchor.constraint(greaterThanOrEqualToConstant: Theme.Metrics.minTouchTarget),
+        ])
+    }
+
+    private func signOut() {
+        try? AuthViewModel().signOut()
+        let login = storyboard!.instantiateViewController(withIdentifier: "Login")
+        view.window?.rootViewController = login
+    }
+
+    // Selected card is teal with a checkmark; the other is a plain white card with a thin border.
+    private func stylePetCard(_ button: UIButton, title: String, symbol: String) {
+        var config = UIButton.Configuration.plain()
+        config.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 34))
+        config.imagePlacement = .top
+        config.imagePadding = 8
+        config.title = title
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attrs in
+            var attrs = attrs
+            attrs.font = Theme.Fonts.bold(size: 17)
+            return attrs
+        }
+        config.background.cornerRadius = Theme.Metrics.buttonCornerRadius
+        config.background.strokeWidth = 1.5
+        button.configuration = config
+
+        let check = UIImageView(image: UIImage(systemName: "checkmark.circle.fill"))
+        check.tintColor = .white
+        check.translatesAutoresizingMaskIntoConstraints = false
+        button.addSubview(check)
+        NSLayoutConstraint.activate([
+            check.topAnchor.constraint(equalTo: button.topAnchor, constant: 10),
+            check.leadingAnchor.constraint(equalTo: button.leadingAnchor, constant: 10),
+        ])
+
+        button.configurationUpdateHandler = { button in
+            let selected = button.isSelected
+            button.configuration?.baseForegroundColor = selected ? .white : Theme.Colors.text
+            button.configuration?.imageColorTransformer = UIConfigurationColorTransformer { _ in
+                selected ? .white : Theme.Colors.primaryTeal
+            }
+            button.configuration?.background.backgroundColor = selected ? Theme.Colors.primaryTeal : .systemBackground
+            button.configuration?.background.strokeColor = selected ? .clear : .separator
+            check.isHidden = !selected
+        }
     }
 
     @objc private func avatarTapped() {
@@ -111,10 +229,22 @@ class SettingsViewController: UIViewController {
 
     private func selectPetType(_ type: String) {
         guard let uid = Auth.auth().currentUser?.uid else { return }
+        let changed = pet.type != type
         pet.type = type
         updateAvatar()
-        let pet = self.pet
-        Task { try? await petRepository.updatePet(uid: uid, pet: pet) }
+        if changed {
+            let card: UIButton = type == "cat" ? catButton : dogButton
+            card.transform = CGAffineTransform(scaleX: 0.92, y: 0.92)
+            UIView.animate(withDuration: 0.4, delay: 0, usingSpringWithDamping: 0.5, initialSpringVelocity: 0) {
+                card.transform = .identity
+            }
+        }
+        // Re-fetch so a stale copy (e.g. old points) never overwrites newer data.
+        Task {
+            guard var latest = try? await petRepository.fetchPet(uid: uid) else { return }
+            latest.type = type
+            try? await petRepository.updatePet(uid: uid, pet: latest)
+        }
     }
 
     @IBAction func darkModeToggled(_ sender: UISwitch) {

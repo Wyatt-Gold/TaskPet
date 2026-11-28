@@ -35,6 +35,13 @@ struct PetRepository {
         try await db.collection("users").document(uid).collection("pet").document("current").setData(data, merge: true)
     }
     
+    // Atomic add/subtract done by Firestore, so two quick changes (complete then undo)
+    // can't read the same old balance and overwrite each other.
+    func addPoints(uid: String, _ delta: Int) async throws {
+        try await db.collection("users").document(uid).collection("pet").document("current")
+            .updateData(["points": FieldValue.increment(Int64(delta))])
+    }
+
     func completeBath(uid: String) async throws -> Pet {
         var pet = try await fetchPet(uid: uid)
 
