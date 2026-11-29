@@ -256,11 +256,32 @@
                                     </button>
                                 </subviews>
                             </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SU-BACKBTN">
+                                <rect key="frame" x="16" y="67" width="44" height="44"/>
+                                <color key="backgroundColor" name="SecondaryBackground"/>
+                                <color key="tintColor" name="PrimaryTeal"/>
+                                <accessibility key="accessibilityConfiguration" label="Back"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="SU-BACKW"/>
+                                    <constraint firstAttribute="height" constant="44" id="SU-BACKH"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="22"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <state key="normal" image="arrow.left" catalog="system"/>
+                                <connections>
+                                    <action selector="backTapped:" destination="SU-VC" eventType="touchUpInside" id="SU-A9"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="SU-SA"/>
                         <color key="backgroundColor" name="AppBackground"/>
                         <constraints>
-                            <constraint firstItem="SU-STACK" firstAttribute="top" secondItem="SU-SA" secondAttribute="top" constant="40" id="SU-C1"/>
+                            <constraint firstItem="SU-STACK" firstAttribute="top" secondItem="SU-SA" secondAttribute="top" constant="68" id="SU-C1"/>
+                            <constraint firstItem="SU-BACKBTN" firstAttribute="top" secondItem="SU-SA" secondAttribute="top" constant="8" id="SU-C4"/>
+                            <constraint firstItem="SU-BACKBTN" firstAttribute="leading" secondItem="SU-SA" secondAttribute="leading" constant="16" id="SU-C5"/>
                             <constraint firstItem="SU-STACK" firstAttribute="leading" secondItem="SU-SA" secondAttribute="leading" constant="24" id="SU-C2"/>
                             <constraint firstItem="SU-SA" firstAttribute="trailing" secondItem="SU-STACK" secondAttribute="trailing" constant="24" id="SU-C3"/>
                         </constraints>
@@ -279,53 +300,6 @@
             </objects>
             <point key="canvasLocation" x="100" y="200"/>
         </scene>
-        <!--Connect School View Controller-->
-        <scene sceneID="sc-cs">
-            <objects>
-                <viewController storyboardIdentifier="ConnectSchool" id="CS-VC" customClass="ConnectSchoolViewController" customModule="EOY_Project" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="CS-V">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="CS-STACK">
-                                <rect key="frame" x="24" y="380" width="345" height="92.333333333333314"/>
-                                <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Connect your school account — coming soon" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="CS-LABEL">
-                                        <rect key="frame" x="0.0" y="0.0" width="345" height="20.333333333333332"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                        <color key="textColor" name="PrimaryText"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CS-CONTINUEBTN">
-                                        <rect key="frame" x="0.0" y="36.333333333333314" width="345" height="56"/>
-                                        <color key="backgroundColor" name="PrimaryTeal"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="56" id="CS-CONTINUEBTNH"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                        <state key="normal" title="Continue">
-                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        </state>
-                                        <connections>
-                                            <action selector="continueTapped:" destination="CS-VC" eventType="touchUpInside" id="CS-A1"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="CS-SA"/>
-                        <color key="backgroundColor" name="AppBackground"/>
-                        <constraints>
-                            <constraint firstItem="CS-STACK" firstAttribute="centerY" secondItem="CS-V" secondAttribute="centerY" id="CS-C1"/>
-                            <constraint firstItem="CS-STACK" firstAttribute="leading" secondItem="CS-SA" secondAttribute="leading" constant="24" id="CS-C2"/>
-                            <constraint firstItem="CS-SA" firstAttribute="trailing" secondItem="CS-STACK" secondAttribute="trailing" constant="24" id="CS-C3"/>
-                        </constraints>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="CS-FR" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="900" y="-600"/>
-        </scene>
         <!--Connect Calendar View Controller-->
         <scene sceneID="sc-cc">
             <objects>
@@ -334,30 +308,76 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="CC-STACK">
-                                <rect key="frame" x="24" y="359.66666666666669" width="345" height="133"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="CC-STACK">
+                                <rect key="frame" x="24" y="226" width="345" height="400"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Connect your Apple Calendar so tasks with due dates can show up alongside your events." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="CC-LABEL">
-                                        <rect key="frame" x="0.0" y="0.0" width="345" height="61"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CC-CIRCLE">
+                                        <rect key="frame" x="92.5" y="0.0" width="160" height="160"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="calendar" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="CC-ICON">
+                                                <rect key="frame" x="40" y="40" width="80" height="80"/>
+                                                <color key="tintColor" name="PrimaryTeal"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="80" id="CC-ICONW"/>
+                                                    <constraint firstAttribute="height" constant="80" id="CC-ICONH"/>
+                                                </constraints>
+                                            </imageView>
+                                        </subviews>
+                                        <color key="backgroundColor" name="SecondaryBackground"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="160" id="CC-CIRCLEW"/>
+                                            <constraint firstAttribute="height" constant="160" id="CC-CIRCLEH"/>
+                                            <constraint firstItem="CC-ICON" firstAttribute="centerX" secondItem="CC-CIRCLE" secondAttribute="centerX" id="CC-ICONX"/>
+                                            <constraint firstItem="CC-ICON" firstAttribute="centerY" secondItem="CC-CIRCLE" secondAttribute="centerY" id="CC-ICONY"/>
+                                        </constraints>
+                                    </view>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sync Your Calendar" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="CC-TITLE">
+                                        <rect key="frame" x="0.0" y="176" width="345" height="34"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                                         <color key="textColor" name="PrimaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CC-CONTINUEBTN">
-                                        <rect key="frame" x="0.0" y="77" width="345" height="56"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Connect your Apple Calendar so tasks with due dates can show up alongside your events." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="CC-LABEL">
+                                        <rect key="frame" x="0.0" y="226" width="345" height="61"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" name="SecondaryText"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CC-ALLOWBTN">
+                                        <rect key="frame" x="0.0" y="303" width="345" height="56"/>
                                         <color key="backgroundColor" name="PrimaryTeal"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="56" id="CC-CONTINUEBTNH"/>
+                                            <constraint firstAttribute="height" constant="56" id="CC-ALLOWBTNH"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                        <state key="normal" title="Continue">
+                                        <state key="normal" title="Allow">
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </state>
                                         <connections>
-                                            <action selector="continueTapped:" destination="CC-VC" eventType="touchUpInside" id="CC-A1"/>
+                                            <action selector="allowTapped:" destination="CC-VC" eventType="touchUpInside" id="CC-A1"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CC-NOTNOWBTN">
+                                        <rect key="frame" x="0.0" y="375" width="345" height="56"/>
+                                        <color key="backgroundColor" name="SecondaryBackground"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="CC-NOTNOWBTNH"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <state key="normal" title="Not Now">
+                                            <color key="titleColor" name="PrimaryTeal"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="notNowTapped:" destination="CC-VC" eventType="touchUpInside" id="CC-A2"/>
                                         </connections>
                                     </button>
                                 </subviews>
+                                <constraints>
+                                    <constraint firstItem="CC-TITLE" firstAttribute="width" secondItem="CC-STACK" secondAttribute="width" id="CC-W1"/>
+                                    <constraint firstItem="CC-LABEL" firstAttribute="width" secondItem="CC-STACK" secondAttribute="width" id="CC-W2"/>
+                                    <constraint firstItem="CC-ALLOWBTN" firstAttribute="width" secondItem="CC-STACK" secondAttribute="width" id="CC-W3"/>
+                                    <constraint firstItem="CC-NOTNOWBTN" firstAttribute="width" secondItem="CC-STACK" secondAttribute="width" id="CC-W4"/>
+                                </constraints>
                             </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="CC-SA"/>
@@ -368,6 +388,11 @@
                             <constraint firstItem="CC-SA" firstAttribute="trailing" secondItem="CC-STACK" secondAttribute="trailing" constant="24" id="CC-C3"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="circleView" destination="CC-CIRCLE" id="CC-O1"/>
+                        <outlet property="allowButton" destination="CC-ALLOWBTN" id="CC-O2"/>
+                        <outlet property="notNowButton" destination="CC-NOTNOWBTN" id="CC-O3"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CC-FR" sceneMemberID="firstResponder"/>
             </objects>
@@ -947,35 +972,7 @@
                                             <constraint firstAttribute="width" constant="80" id="ST-AVATARW"/>
                                         </constraints>
                                     </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Username" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-NAMELABEL">
-                                        <rect key="frame" x="0.0" y="145.66666666666669" width="345" height="15.666666666666657"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                        <color key="textColor" name="SecondaryText"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Display name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ST-NAMEFIELD">
-                                        <rect key="frame" x="0.0" y="177.33333333333331" width="345" height="52"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="52" id="ST-NAMEFIELDH"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                        <textInputTraits key="textInputTraits"/>
-                                    </textField>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-SAVEBTN">
-                                        <rect key="frame" x="0.0" y="245.33333333333331" width="345" height="44"/>
-                                        <color key="backgroundColor" name="PrimaryTeal"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="44" id="ST-SAVEBTNH"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
-                                        <state key="normal" title="Save Username">
-                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        </state>
-                                        <connections>
-                                            <action selector="saveUsernameTapped:" destination="ST-VC" eventType="touchUpInside" id="ST-A1"/>
-                                        </connections>
-                                    </button>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pet" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-PETLABEL">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="YOUR PET" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-PETLABEL">
                                         <rect key="frame" x="0.0" y="305.33333333333331" width="345" height="15.666666666666686"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                         <color key="textColor" name="SecondaryText"/>
@@ -1058,7 +1055,6 @@
                         <outlet property="catButton" destination="ST-CATBTN" id="ST-O2"/>
                         <outlet property="darkModeSwitch" destination="ST-DARKSWITCH" id="ST-O3"/>
                         <outlet property="dogButton" destination="ST-DOGBTN" id="ST-O4"/>
-                        <outlet property="usernameField" destination="ST-NAMEFIELD" id="ST-O5"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ST-FR" sceneMemberID="firstResponder"/>
@@ -1610,7 +1606,9 @@
         <image name="FoodIcon" width="184" height="190"/>
         <image name="SoapIcon" width="184" height="184"/>
         <image name="WaterIcon" width="184" height="182"/>
+        <image name="arrow.left" catalog="system" width="128" height="95"/>
         <image name="bag" catalog="system" width="128" height="128"/>
+        <image name="calendar" catalog="system" width="128" height="107"/>
         <image name="cat.fill" catalog="system" width="128" height="102"/>
         <image name="circle" catalog="system" width="128" height="123"/>
         <image name="dog.fill" catalog="system" width="128" height="100"/>

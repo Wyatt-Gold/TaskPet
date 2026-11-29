@@ -33,7 +33,7 @@ class SignUpViewController: UIViewController {
             self?.errorLabel.isHidden = false
         }
         viewModel.onSignUpSuccess = { [weak self] in
-            let next = self?.storyboard?.instantiateViewController(withIdentifier: "ConnectSchool")
+            let next = self?.storyboard?.instantiateViewController(withIdentifier: "ConnectCalendar")
             next?.modalPresentationStyle = .fullScreen
             self?.present(next!, animated: true)
         }
@@ -54,6 +54,10 @@ class SignUpViewController: UIViewController {
             return showError("Passwords don't match.")
         }
         Task { await viewModel.signUp(displayName: name, email: email, password: password) }
+    }
+
+    @IBAction func backTapped(_ sender: UIButton) {
+        dismiss(animated: true)
     }
 
     private func showError(_ message: String) {

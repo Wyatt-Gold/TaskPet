@@ -3,18 +3,28 @@ import EventKit
 import FirebaseAuth
 
 class ConnectCalendarViewController: UIViewController {
+    @IBOutlet weak var circleView: UIView!
+    @IBOutlet weak var allowButton: UIButton!
+    @IBOutlet weak var notNowButton: UIButton!
+
     private let userRepository = UserRepository()
     private let eventStore = EKEventStore()
 
-    @IBAction func continueTapped(_ sender: UIButton) {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        Theme.style(primaryButton: allowButton)
+        Theme.style(primaryButton: notNowButton)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        circleView.layer.cornerRadius = circleView.bounds.height / 2
+    }
+
+    @IBAction func allowTapped(_ sender: UIButton) {
         Task {
             let granted = (try? await eventStore.requestFullAccessToEvents()) ?? false
-            if let uid = Auth.auth().currentUser?.uid {
-                var connections = (try? await userRepository.fetchProfile(uid: uid))?.connections ?? Connections()
-                connections.calendarConnected = granted
-                connections.calendarProvider = granted ? "apple" : nil
-                try? await userRepository.updateConnections(uid: uid, connections: connections)
-            }
+            await saveConnection(granted)
             if granted {
                 goToHome()
             } else {
@@ -23,13 +33,33 @@ class ConnectCalendarViewController: UIViewController {
         }
     }
 
+    @IBAction func notNowTapped(_ sender: UIButton) {
+        Task {
+            await saveConnection(false)
+            goToHome()
+        }
+    }
+
+    private func saveConnection(_ connected: Bool) async {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        var connections = (try? await userRepository.fetchProfile(uid: uid))?.connections ?? Connections()
+        connections.calendarConnected = connected
+        connections.calendarProvider = connected ? "apple" : nil
+        try? await userRepository.updateConnections(uid: uid, connections: connections)
+    }
+
     private func presentDeniedAlert() {
         let alert = UIAlertController(
             title: "Calendar Access Denied",
-            message: "You can turn this on anytime in Settings.",
+            message: "iOS only asks once. To allow it, turn on Calendars for this app in iOS Settings.",
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "Open Settings", style: .default) { [weak self] _ in
+            self?.goToHome()
+            guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+            UIApplication.shared.open(url)
+        })
+        alert.addAction(UIAlertAction(title: "Not Now", style: .cancel) { [weak self] _ in
             self?.goToHome()
         })
         present(alert, animated: true)

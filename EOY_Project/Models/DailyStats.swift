@@ -6,7 +6,7 @@ struct DailyStats: Codable {
     var rewardedWalkSteps: Int = 0
     var walkHappinessEarned: Int = 0
     var tasksCompleted: Int = 0
-    var taskGoal: Int = 5
+    var taskGoal: Int = 0 // number of tasks due today
     var careDone: Bool = false
     var ringsClosed: Rings = Rings()
     var bonusPointsEarned: Int = 0

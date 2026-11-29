@@ -30,9 +30,17 @@ struct PetRepository {
         }
     }
 
+    // Screens save whole Pet copies they loaded earlier, which used to put an old name back
+    // after a rename. The name is only ever written by updateName, so it is left out here.
     func updatePet(uid: String, pet: Pet) async throws {
-        let data = try Firestore.Encoder().encode(pet)
+        var data = try Firestore.Encoder().encode(pet)
+        data.removeValue(forKey: "name")
         try await db.collection("users").document(uid).collection("pet").document("current").setData(data, merge: true)
+    }
+
+    func updateName(uid: String, name: String) async throws {
+        try await db.collection("users").document(uid).collection("pet").document("current")
+            .setData(["name": name], merge: true)
     }
     
     // Atomic add/subtract done by Firestore, so two quick changes (complete then undo)

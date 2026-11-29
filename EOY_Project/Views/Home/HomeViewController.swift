@@ -19,7 +19,6 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
     private let taskRepository = TaskRepository()
     private let dailyStatsRepository = DailyStatsRepository()
     private let userRepository = UserRepository()
-    private var taskGoal = 5
     private let dayFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEEE, MMM d"
@@ -47,7 +46,7 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         Task {
-            await loadTaskGoal()
+            await loadCalendarConnection()
             await syncCalendarIfConnected()
             await loadTasks()
         }
@@ -64,10 +63,9 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
         }
     }
 
-    private func loadTaskGoal() async {
+    private func loadCalendarConnection() async {
         guard let uid = Auth.auth().currentUser?.uid,
               let profile = try? await userRepository.fetchProfile(uid: uid) else { return }
-        taskGoal = profile.settings.taskGoal
         calendarConnected = profile.connections.calendarConnected
     }
 
@@ -86,6 +84,7 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
         if let tasks = try? await taskRepository.fetchTasks(uid: uid) {
             taskList = tasks
             reloadList()
+            await saveTaskStats()
         }
     }
 
@@ -160,9 +159,9 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
     private func reloadList() {
         sortTasks()
         buildSections()
-        let done = completedTodayCount()
-        progressLabel.text = "\(done) of \(taskGoal) done today"
-        progressBar.setProgress(taskGoal > 0 ? min(Float(done) / Float(taskGoal), 1) : 0, animated: true)
+        let (done, total) = todayCounts()
+        progressLabel.text = "\(done) of \(total) done today"
+        progressBar.setProgress(total > 0 ? Float(done) / Float(total) : 0, animated: true)
         tableview.reloadData()
     }
 
@@ -196,11 +195,24 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
         return dayFormatter.string(from: day)
     }
 
-    private func completedTodayCount() -> Int {
-        taskList.filter { task in
-            guard task.completed, let completedAt = task.completedAt else { return false }
-            return Calendar.current.isDateInToday(completedAt.dateValue())
-        }.count
+    // Only tasks due today count, so finishing overdue or undated tasks never fills the ring.
+    private func todayCounts() -> (done: Int, total: Int) {
+        let dueToday = taskList.filter { task in
+            guard let due = task.dueDate?.dateValue() else { return false }
+            return Calendar.current.isDateInToday(due)
+        }
+        return (dueToday.filter(\.completed).count, dueToday.count)
+    }
+
+    // Keeps the Tasks ring in sync whenever today's list or its completions change.
+    private func saveTaskStats() async {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let (done, total) = todayCounts()
+        var stats = (try? await dailyStatsRepository.fetchToday(uid: uid)) ?? DailyStats()
+        stats.tasksCompleted = done
+        stats.taskGoal = total
+        stats.ringsClosed.tasks = total > 0 && done >= total
+        await dailyStatsRepository.closeRingsAndAwardBonus(uid: uid, stats: &stats)
     }
 
     // MARK: Table
@@ -275,20 +287,12 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
         reloadList()
 
         guard let uid = Auth.auth().currentUser?.uid else { return }
-        let completedCount = completedTodayCount()
-        let goal = taskGoal
 
         Task {
             do {
                 try await taskRepository.updateTask(uid: uid, task: task)
                 try await petRepository.addPoints(uid: uid, task.completed ? task.pointsAwarded : -task.pointsAwarded)
-
-                var stats = (try? await dailyStatsRepository.fetchToday(uid: uid)) ?? DailyStats()
-                stats.tasksCompleted = completedCount
-                stats.taskGoal = goal
-                stats.ringsClosed.tasks = completedCount >= goal
-
-                await dailyStatsRepository.closeRingsAndAwardBonus(uid: uid, stats: &stats)
+                await saveTaskStats()
             } catch {
                 print("Error updating task or pet: \(error)")
             }
@@ -319,7 +323,10 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
         taskList.removeAll { $0.id == task.id }
         reloadList()
         if let uid = Auth.auth().currentUser?.uid, let taskId = task.id {
-            Task { try? await taskRepository.deleteTask(uid: uid, taskId: taskId) }
+            Task {
+                try? await taskRepository.deleteTask(uid: uid, taskId: taskId)
+                await saveTaskStats()
+            }
         }
     }
 

@@ -5,7 +5,6 @@ import FirebaseAuth
 
 class SettingsViewController: UIViewController {
     @IBOutlet weak var avatarImageView: UIImageView!
-    @IBOutlet weak var usernameField: UITextField!
     @IBOutlet weak var dogButton: UIButton!
     @IBOutlet weak var catButton: UIButton!
     @IBOutlet weak var darkModeSwitch: UISwitch!
@@ -18,6 +17,10 @@ class SettingsViewController: UIViewController {
     private var settings = UserSettings()
     private var connections = Connections()
     private var profileImage: UIImage?  // already cropped to a circle for display
+    private var displayName = ""
+    private let nameLabel = UILabel()
+    private let emailLabel = UILabel()
+    private let petNameLabel = UILabel()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -29,7 +32,8 @@ class SettingsViewController: UIViewController {
         avatarImageView.accessibilityTraits = .button
         styleAvatar()
         addSignOutButton()
-        Theme.style(input: usernameField)
+        buildProfileHeader()
+        buildPetNameRow()
         stylePetCard(dogButton, title: "Dog", symbol: "dog.fill")
         stylePetCard(catButton, title: "Cat", symbol: "cat.fill")
         Task { await loadData() }
@@ -38,7 +42,9 @@ class SettingsViewController: UIViewController {
     private func loadData() async {
         guard let uid = Auth.auth().currentUser?.uid else { return }
         if let profile = try? await userRepository.fetchProfile(uid: uid) {
-            usernameField.text = profile.displayName
+            displayName = profile.displayName
+            nameLabel.text = profile.displayName
+            emailLabel.text = profile.email
             settings = profile.settings
             darkModeSwitch.isOn = settings.darkMode
             connections = profile.connections
@@ -54,6 +60,7 @@ class SettingsViewController: UIViewController {
         }
         if let fetched = try? await petRepository.fetchPet(uid: uid) {
             pet = fetched
+            petNameLabel.text = fetched.name
             updateAvatar()
         }
     }
@@ -213,10 +220,160 @@ class SettingsViewController: UIViewController {
         }
     }
 
-    @IBAction func saveUsernameTapped(_ sender: Any) {
-        guard let uid = Auth.auth().currentUser?.uid,
-              let name = usernameField.text, !name.isEmpty else { return }
-        Task { try? await userRepository.updateProfile(uid: uid, displayName: name) }
+    // MARK: Names
+
+    // Centered name with a pencil, and the email underneath, right below the avatar.
+    private func buildProfileHeader() {
+        guard let container = avatarImageView.superview,
+              let stack = container.superview as? UIStackView,
+              let index = stack.arrangedSubviews.firstIndex(of: container) else { return }
+        nameLabel.font = Theme.Fonts.bold(size: 24)
+        nameLabel.textColor = Theme.Colors.text
+        nameLabel.adjustsFontSizeToFitWidth = true
+        nameLabel.minimumScaleFactor = 0.7
+        let pencil = makePencilButton(label: "Edit name") { [weak self] in self?.editDisplayName() }
+        let nameRow = UIStackView(arrangedSubviews: [nameLabel, pencil])
+        nameRow.spacing = 6
+        nameRow.alignment = .center
+
+        emailLabel.font = Theme.Fonts.body(size: 15)
+        emailLabel.textColor = Theme.Colors.secondaryText
+
+        let header = UIStackView(arrangedSubviews: [nameRow, emailLabel])
+        header.axis = .vertical
+        header.alignment = .center
+        header.spacing = 0
+        stack.insertArrangedSubview(header, at: index + 1)
+        stack.setCustomSpacing(10, after: container)
+        stack.setCustomSpacing(28, after: header)
+    }
+
+    // White card row ("Name ... Biscuit ✎") right above the Dog/Cat cards.
+    private func buildPetNameRow() {
+        guard let petRow = dogButton.superview,
+              let stack = petRow.superview as? UIStackView,
+              let index = stack.arrangedSubviews.firstIndex(of: petRow) else { return }
+        if index > 0, let sectionLabel = stack.arrangedSubviews[index - 1] as? UILabel {
+            sectionLabel.font = Theme.Fonts.bold(size: 13)
+            sectionLabel.textColor = Theme.Colors.secondaryText
+            stack.setCustomSpacing(8, after: sectionLabel)
+        }
+
+        let title = UILabel()
+        title.text = "Name"
+        title.font = Theme.Fonts.body(size: 17)
+        title.textColor = Theme.Colors.secondaryText
+        petNameLabel.font = Theme.Fonts.bold(size: 17)
+        petNameLabel.textColor = Theme.Colors.text
+        petNameLabel.textAlignment = .right
+        let pencil = makePencilButton(label: "Edit pet name") { [weak self] in self?.editPetName() }
+
+        let row = UIStackView(arrangedSubviews: [title, petNameLabel, pencil])
+        row.spacing = 8
+        row.alignment = .center
+        row.translatesAutoresizingMaskIntoConstraints = false
+        let card = UIView()
+        card.backgroundColor = .systemBackground
+        card.layer.cornerRadius = Theme.Metrics.buttonCornerRadius
+        card.addSubview(row)
+        NSLayoutConstraint.activate([
+            row.topAnchor.constraint(equalTo: card.topAnchor, constant: 8),
+            row.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -8),
+            row.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 16),
+            row.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -8),
+        ])
+        stack.insertArrangedSubview(card, at: index)
+        stack.setCustomSpacing(12, after: card)
+    }
+
+    // Small teal circle with a pencil, matching the avatar badge. 44pt tap area around a 32pt circle.
+    private func makePencilButton(label: String, action: @escaping () -> Void) -> UIButton {
+        var config = UIButton.Configuration.filled()
+        config.image = UIImage(systemName: "pencil",
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .bold))
+        config.baseBackgroundColor = Theme.Colors.primaryTeal.withAlphaComponent(0.15)
+        config.baseForegroundColor = Theme.Colors.primaryTeal
+        config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(top: 9, leading: 9, bottom: 9, trailing: 9)
+        config.background.backgroundInsets = NSDirectionalEdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6)
+        let button = UIButton(configuration: config, primaryAction: UIAction { _ in action() })
+        button.accessibilityLabel = label
+        button.setContentHuggingPriority(.required, for: .horizontal)
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        NSLayoutConstraint.activate([
+            button.widthAnchor.constraint(equalToConstant: Theme.Metrics.minTouchTarget),
+            button.heightAnchor.constraint(equalToConstant: Theme.Metrics.minTouchTarget),
+        ])
+        return button
+    }
+
+    // Native rename popup: prefilled, Save disabled while empty, capped at 20 characters.
+    private func presentRename(title: String, current: String, onSave: @escaping (String) -> Void) {
+        let alert = UIAlertController(title: title, message: nil, preferredStyle: .alert)
+        let save = UIAlertAction(title: "Save", style: .default) { [weak alert] _ in
+            let text = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if !text.isEmpty { onSave(String(text.prefix(20))) }
+        }
+        alert.addTextField { field in
+            field.text = current
+            field.autocapitalizationType = .words
+            field.clearButtonMode = .whileEditing
+            field.addAction(UIAction { [weak field] _ in
+                guard let field else { return }
+                if let text = field.text, text.count > 20 { field.text = String(text.prefix(20)) }
+                save.isEnabled = !(field.text ?? "").trimmingCharacters(in: .whitespaces).isEmpty
+            }, for: .editingChanged)
+        }
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(save)
+        alert.preferredAction = save
+        present(alert, animated: true) {
+            alert.textFields?.first?.selectAll(nil)
+        }
+    }
+
+    private func editDisplayName() {
+        presentRename(title: "Edit Name", current: displayName) { [weak self] name in
+            guard let self, let uid = Auth.auth().currentUser?.uid else { return }
+            let previous = displayName
+            displayName = name
+            nameLabel.text = name
+            Task {
+                do {
+                    try await self.userRepository.updateProfile(uid: uid, displayName: name)
+                } catch {
+                    self.displayName = previous
+                    self.nameLabel.text = previous
+                    self.presentSaveFailed()
+                }
+            }
+        }
+    }
+
+    private func editPetName() {
+        presentRename(title: "Rename \(pet.name)", current: pet.name) { [weak self] name in
+            guard let self, let uid = Auth.auth().currentUser?.uid else { return }
+            let previous = pet.name
+            pet.name = name
+            petNameLabel.text = name
+            Task {
+                do {
+                    try await self.petRepository.updateName(uid: uid, name: name)
+                } catch {
+                    self.pet.name = previous
+                    self.petNameLabel.text = previous
+                    self.presentSaveFailed()
+                }
+            }
+        }
+    }
+
+    private func presentSaveFailed() {
+        let alert = UIAlertController(title: "Couldn't Save",
+                                      message: "Check your connection and try again.",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 
     @IBAction func dogTapped(_ sender: Any) {

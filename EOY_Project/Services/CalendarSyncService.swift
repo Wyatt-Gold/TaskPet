@@ -2,7 +2,6 @@ import EventKit
 import FirebaseFirestore
 
 struct CalendarSyncService {
-    private let eventStore = EKEventStore()
     private let taskRepository = TaskRepository()
     private let userRepository = UserRepository()
 
@@ -72,6 +71,8 @@ struct CalendarSyncService {
         let calendar = Calendar.current
         let start = calendar.date(byAdding: .day, value: -1, to: Date())!
         let end = calendar.date(byAdding: .day, value: 14, to: Date())!
+        // A store made before access was granted keeps returning no events, so use a fresh one each sync.
+        let eventStore = EKEventStore()
         let predicate = eventStore.predicateForEvents(withStart: start, end: end, calendars: nil)
         // Holiday (subscribed) and birthday calendars are not things to do, so they never become tasks.
         return eventStore.events(matching: predicate)

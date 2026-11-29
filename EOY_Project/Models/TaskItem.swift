@@ -9,7 +9,7 @@ struct TaskItem: Codable {
     var completed: Bool = false
     var completedAt: Timestamp?
     var pointsAwarded: Int = 0
-    var source: String = "manual" // "manual" | "canvas" | "calendar"
+    var source: String = "manual" // "manual" | "calendar"
     var calendarEventID: String? // EKEvent.eventIdentifier, set only when source == "calendar"
     @ServerTimestamp var createdAt: Timestamp?
 }
