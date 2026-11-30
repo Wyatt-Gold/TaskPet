@@ -36,6 +36,8 @@ class BathViewController: UIViewController {
         super.viewDidLoad()
         
         soapImageView.superview?.layer.cornerRadius = 18
+        firstSoapView.imageView?.contentMode = .scaleAspectFit
+        secondSoapView.imageView?.contentMode = .scaleAspectFit
         // "Get soap" tile had no action; send it to the shop like "Buy more".
         getSoapButton.addAction(UIAction { [weak self] _ in
             self?.buyMoreButton.sendActions(for: .touchUpInside)
@@ -43,6 +45,18 @@ class BathViewController: UIViewController {
 
         cleanlinessProgressView.progress = 0
         cleanlinessPercentageLabel.text = "--%"
+        bathInstructionLabel.text = "Loading your pet..."
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+
+        currentPet = nil
+        bathCompleted = false
+        accumulatedShakingTime = 0
+        lastMotionTimestamp = nil
+        lastAccelerationMagnitude = nil
+
         bathInstructionLabel.text = "Loading your pet..."
 
         Task {
@@ -84,6 +98,20 @@ class BathViewController: UIViewController {
             return
         }
 
+        let soapImage = UIImage(named: "SoapIcon")?
+            .preparingThumbnail(of: CGSize(width: 80, height: 80))?
+            .withRenderingMode(.alwaysOriginal)
+
+        firstSoapView.setImage(
+            pet.soapCount >= 1 ? soapImage : nil,
+            for: .normal
+        )
+
+        secondSoapView.setImage(
+            pet.soapCount >= 2 ? soapImage : nil,
+            for: .normal
+        )
+
         firstSoapView.backgroundColor = pet.soapCount >= 1
             ? UIColor.systemTeal.withAlphaComponent(0.15)
             : UIColor.white
@@ -100,6 +128,12 @@ class BathViewController: UIViewController {
 
         guard pet.soapCount > 0 else {
             bathInstructionLabel.text = "You need soap to bathe your pet."
+
+            showAlert(
+                title: "No Soap Available",
+                message: "Purchase soap from the Shop before bathing your pet."
+            )
+
             return
         }
 
@@ -167,6 +201,18 @@ class BathViewController: UIViewController {
     
     private func completeBath() {
         guard !bathCompleted else {
+            return
+        }
+        
+        guard let pet = currentPet, pet.soapCount > 0 else {
+            motionManager.stopAccelerometerUpdates()
+            bathInstructionLabel.text = "You need soap to bathe your pet."
+
+            showAlert(
+                title: "No Soap Available",
+                message: "Purchase soap from the Shop before bathing your pet."
+            )
+
             return
         }
 

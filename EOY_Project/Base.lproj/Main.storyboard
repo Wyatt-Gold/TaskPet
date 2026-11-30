@@ -167,7 +167,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="SU-STACK">
-                                <rect key="frame" x="24" y="157.99999999999997" width="345" height="480.33333333333326"/>
+                                <rect key="frame" x="24" y="185.99999999999997" width="345" height="480.33333333333326"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Create Account" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SU-TITLE">
                                         <rect key="frame" x="0.0" y="0.0" width="345" height="33.666666666666664"/>
@@ -224,7 +224,7 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Confirm password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="SU-CFIELD">
-                                        <rect key="frame" x="0.0" y="332.33333333333331" width="345" height="52"/>
+                                        <rect key="frame" x="0.0" y="332.33333333333337" width="345" height="52"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="52" id="SU-CFIELDH"/>
                                         </constraints>
@@ -257,20 +257,20 @@
                                 </subviews>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SU-BACKBTN">
-                                <rect key="frame" x="16" y="67" width="44" height="44"/>
+                                <rect key="frame" x="16" y="126" width="44" height="44"/>
                                 <color key="backgroundColor" name="SecondaryBackground"/>
-                                <color key="tintColor" name="PrimaryTeal"/>
                                 <accessibility key="accessibilityConfiguration" label="Back"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="44" id="SU-BACKW"/>
                                     <constraint firstAttribute="height" constant="44" id="SU-BACKH"/>
+                                    <constraint firstAttribute="width" constant="44" id="SU-BACKW"/>
                                 </constraints>
+                                <color key="tintColor" name="PrimaryTeal"/>
+                                <state key="normal" image="arrow.left" catalog="system"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
                                         <integer key="value" value="22"/>
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
-                                <state key="normal" image="arrow.left" catalog="system"/>
                                 <connections>
                                     <action selector="backTapped:" destination="SU-VC" eventType="touchUpInside" id="SU-A9"/>
                                 </connections>
@@ -280,10 +280,10 @@
                         <color key="backgroundColor" name="AppBackground"/>
                         <constraints>
                             <constraint firstItem="SU-STACK" firstAttribute="top" secondItem="SU-SA" secondAttribute="top" constant="68" id="SU-C1"/>
-                            <constraint firstItem="SU-BACKBTN" firstAttribute="top" secondItem="SU-SA" secondAttribute="top" constant="8" id="SU-C4"/>
-                            <constraint firstItem="SU-BACKBTN" firstAttribute="leading" secondItem="SU-SA" secondAttribute="leading" constant="16" id="SU-C5"/>
                             <constraint firstItem="SU-STACK" firstAttribute="leading" secondItem="SU-SA" secondAttribute="leading" constant="24" id="SU-C2"/>
                             <constraint firstItem="SU-SA" firstAttribute="trailing" secondItem="SU-STACK" secondAttribute="trailing" constant="24" id="SU-C3"/>
+                            <constraint firstItem="SU-BACKBTN" firstAttribute="top" secondItem="SU-SA" secondAttribute="top" constant="8" id="SU-C4"/>
+                            <constraint firstItem="SU-BACKBTN" firstAttribute="leading" secondItem="SU-SA" secondAttribute="leading" constant="16" id="SU-C5"/>
                         </constraints>
                     </view>
                     <connections>
@@ -309,42 +309,42 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="CC-STACK">
-                                <rect key="frame" x="24" y="226" width="345" height="400"/>
+                                <rect key="frame" x="24" y="210.66666666666666" width="345" height="430.66666666666674"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CC-CIRCLE">
-                                        <rect key="frame" x="92.5" y="0.0" width="160" height="160"/>
+                                        <rect key="frame" x="92.666666666666686" y="0.0" width="160" height="160"/>
                                         <subviews>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="calendar" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="CC-ICON">
-                                                <rect key="frame" x="40" y="40" width="80" height="80"/>
+                                                <rect key="frame" x="39.999999999999986" y="41.666666666666657" width="80" height="77"/>
                                                 <color key="tintColor" name="PrimaryTeal"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="width" constant="80" id="CC-ICONW"/>
                                                     <constraint firstAttribute="height" constant="80" id="CC-ICONH"/>
+                                                    <constraint firstAttribute="width" constant="80" id="CC-ICONW"/>
                                                 </constraints>
                                             </imageView>
                                         </subviews>
                                         <color key="backgroundColor" name="SecondaryBackground"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="160" id="CC-CIRCLEW"/>
                                             <constraint firstAttribute="height" constant="160" id="CC-CIRCLEH"/>
+                                            <constraint firstAttribute="width" constant="160" id="CC-CIRCLEW"/>
                                             <constraint firstItem="CC-ICON" firstAttribute="centerX" secondItem="CC-CIRCLE" secondAttribute="centerX" id="CC-ICONX"/>
                                             <constraint firstItem="CC-ICON" firstAttribute="centerY" secondItem="CC-CIRCLE" secondAttribute="centerY" id="CC-ICONY"/>
                                         </constraints>
                                     </view>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sync Your Calendar" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="CC-TITLE">
-                                        <rect key="frame" x="0.0" y="176" width="345" height="34"/>
+                                        <rect key="frame" x="0.0" y="176.00000000000003" width="345" height="33.666666666666657"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                                         <color key="textColor" name="PrimaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Connect your Apple Calendar so tasks with due dates can show up alongside your events." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="CC-LABEL">
-                                        <rect key="frame" x="0.0" y="226" width="345" height="61"/>
+                                        <rect key="frame" x="0.0" y="225.66666666666663" width="345" height="61"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <color key="textColor" name="SecondaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CC-ALLOWBTN">
-                                        <rect key="frame" x="0.0" y="303" width="345" height="56"/>
+                                        <rect key="frame" x="0.0" y="302.66666666666674" width="345" height="56"/>
                                         <color key="backgroundColor" name="PrimaryTeal"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="56" id="CC-ALLOWBTNH"/>
@@ -358,7 +358,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CC-NOTNOWBTN">
-                                        <rect key="frame" x="0.0" y="375" width="345" height="56"/>
+                                        <rect key="frame" x="0.0" y="374.66666666666674" width="345" height="56"/>
                                         <color key="backgroundColor" name="SecondaryBackground"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="56" id="CC-NOTNOWBTNH"/>
@@ -389,8 +389,8 @@
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="circleView" destination="CC-CIRCLE" id="CC-O1"/>
                         <outlet property="allowButton" destination="CC-ALLOWBTN" id="CC-O2"/>
+                        <outlet property="circleView" destination="CC-CIRCLE" id="CC-O1"/>
                         <outlet property="notNowButton" destination="CC-NOTNOWBTN" id="CC-O3"/>
                     </connections>
                 </viewController>
@@ -619,7 +619,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="yw3-bv-GbM">
-                                <rect key="frame" x="0.0" y="320" width="393" height="482"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="734"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="TaskCell" textLabel="SQG-K0-bpf" detailTextLabel="gCi-rU-zpF" style="IBUITableViewCellStyleSubtitle" id="Aiu-kz-l48">
@@ -653,9 +653,9 @@
                         <color key="backgroundColor" name="AppBackground"/>
                         <constraints>
                             <constraint firstItem="yw3-bv-GbM" firstAttribute="leading" secondItem="HM-SA" secondAttribute="leading" id="C2G-Gg-qda"/>
-                            <constraint firstAttribute="bottom" secondItem="yw3-bv-GbM" secondAttribute="bottom" constant="0" id="QCh-a4-OcV"/>
+                            <constraint firstAttribute="bottom" secondItem="yw3-bv-GbM" secondAttribute="bottom" id="QCh-a4-OcV"/>
                             <constraint firstItem="yw3-bv-GbM" firstAttribute="trailing" secondItem="HM-SA" secondAttribute="trailing" id="Y9k-BW-2Me"/>
-                            <constraint firstItem="yw3-bv-GbM" firstAttribute="top" secondItem="HM-SA" secondAttribute="top" constant="0" id="oNH-hL-joS"/>
+                            <constraint firstItem="yw3-bv-GbM" firstAttribute="top" secondItem="HM-SA" secondAttribute="top" id="oNH-hL-joS"/>
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Tasks" image="star" catalog="system" id="HM-TBI"/>
@@ -779,14 +779,14 @@
                                 <rect key="frame" x="21" y="161" width="350" height="324"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Feeling Amazing" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SNe-ce-usF">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Feeling Amazing" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SNe-ce-usF">
                                         <rect key="frame" x="104" y="159" width="143" height="22"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
                                         <color key="textColor" name="PrimaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Biscuit is thriving. Keep it up!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mqu-om-XtA">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Biscuit is thriving. Keep it up!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mqu-om-XtA">
                                         <rect key="frame" x="81" y="189" width="188" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -927,10 +927,9 @@
                     <navigationItem key="navigationItem" id="xJL-Aw-0ze"/>
                     <connections>
                         <outlet property="bathButton" destination="fb1-O3-ehg" id="uPE-7Q-MHx"/>
-                        <outlet property="todayTasksLabel" destination="Bye-LQ-Mdr" id="PT-TODAYLBL"/>
-                        <outlet property="dayLabel" destination="cZi-ab-aLF" id="PT-DAYLBL"/>
                         <outlet property="cleanlinessLabel" destination="nXv-AD-WNN" id="16T-hK-R4r"/>
                         <outlet property="cleanlinessProgressView" destination="kjM-HK-raz" id="yD7-PR-rii"/>
+                        <outlet property="dayLabel" destination="cZi-ab-aLF" id="PT-DAYLBL"/>
                         <outlet property="energyLabel" destination="FX5-3T-DBD" id="kfm-1s-7lC"/>
                         <outlet property="energyProgressView" destination="Cdn-jW-ZER" id="zbc-pD-WQg"/>
                         <outlet property="happinessLabel" destination="GlO-pB-eBl" id="TaK-cw-LaU"/>
@@ -940,6 +939,7 @@
                         <outlet property="petImageView" destination="dNH-Ml-PfT" id="r41-ov-VCz"/>
                         <outlet property="petNameLabel" destination="UZb-WE-hKU" id="W1Z-fk-gQV"/>
                         <outlet property="petStatusLabel" destination="SNe-ce-usF" id="LOE-Vb-hgr"/>
+                        <outlet property="todayTasksLabel" destination="Bye-LQ-Mdr" id="PT-TODAYLBL"/>
                         <outlet property="walkButton" destination="6gd-NU-57y" id="k73-mJ-hgp"/>
                     </connections>
                 </viewController>
@@ -956,7 +956,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="ST-STACK">
-                                <rect key="frame" x="24" y="142" width="345" height="433"/>
+                                <rect key="frame" x="24" y="141.99999999999997" width="345" height="375.33333333333326"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Settings" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ST-TITLE">
                                         <rect key="frame" x="0.0" y="0.0" width="345" height="33.666666666666664"/>
@@ -973,16 +973,16 @@
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="YOUR PET" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-PETLABEL">
-                                        <rect key="frame" x="0.0" y="305.33333333333331" width="345" height="15.666666666666686"/>
+                                        <rect key="frame" x="0.0" y="145.66666666666669" width="345" height="15.666666666666657"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                         <color key="textColor" name="SecondaryText"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST-PETROW">
-                                        <rect key="frame" x="0.0" y="337" width="345" height="52"/>
+                                        <rect key="frame" x="0.0" y="177.33333333333331" width="345" height="110"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-DOGBTN">
-                                                <rect key="frame" x="0.0" y="0.0" width="166.66666666666666" height="52"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="166.66666666666666" height="110"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="110" id="ST-DOGBTNH"/>
                                                 </constraints>
@@ -992,7 +992,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-CATBTN">
-                                                <rect key="frame" x="178.66666666666663" y="0.0" width="166.33333333333337" height="52"/>
+                                                <rect key="frame" x="178.66666666666663" y="0.0" width="166.33333333333337" height="110"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="110" id="ST-CATBTNH"/>
                                                 </constraints>
@@ -1004,7 +1004,7 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST-DARKROW">
-                                        <rect key="frame" x="0.0" y="405" width="345" height="28"/>
+                                        <rect key="frame" x="0.0" y="303.33333333333331" width="345" height="28"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dark Mode" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-DARKLABEL">
                                                 <rect key="frame" x="0.0" y="0.0" width="272" height="28"/>
@@ -1021,7 +1021,7 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ST-CALROW">
-                                        <rect key="frame" x="0.0" y="445" width="345" height="28"/>
+                                        <rect key="frame" x="0.0" y="347.33333333333331" width="345" height="28"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Calendar Sync" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ST-CALLABEL">
                                                 <rect key="frame" x="0.0" y="0.0" width="272" height="28"/>
@@ -1070,7 +1070,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="RI-STACK">
-                                <rect key="frame" x="24" y="142" width="345" height="142.66666666666663"/>
+                                <rect key="frame" x="24" y="142.00000000000003" width="345" height="349.66666666666674"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Today's Rings" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RI-TITLE">
                                         <rect key="frame" x="0.0" y="0.0" width="345" height="33.666666666666664"/>
@@ -1079,32 +1079,32 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-RINGBOX">
-                                        <rect key="frame" x="0.0" y="0.0" width="345" height="240"/>
+                                        <rect key="frame" x="0.0" y="49.666666666666657" width="345" height="300"/>
                                         <subviews>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CircularProgressView" customModule="EOY_Project" customModuleProvider="target" id="RI-WALKRING">
-                                                <rect key="frame" x="62.5" y="10" width="220" height="220"/>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-WALKRING" customClass="CircularProgressView" customModule="EOY_Project" customModuleProvider="target">
+                                                <rect key="frame" x="42.666666666666686" y="20" width="260" height="260"/>
                                             </view>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CircularProgressView" customModule="EOY_Project" customModuleProvider="target" id="RI-TASKSRING">
-                                                <rect key="frame" x="92.5" y="40" width="160" height="160"/>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-TASKSRING" customClass="CircularProgressView" customModule="EOY_Project" customModuleProvider="target">
+                                                <rect key="frame" x="74.666666666666686" y="52" width="196" height="196"/>
                                             </view>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="CircularProgressView" customModule="EOY_Project" customModuleProvider="target" id="RI-CARERING">
-                                                <rect key="frame" x="122.5" y="70" width="100" height="100"/>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RI-CARERING" customClass="CircularProgressView" customModule="EOY_Project" customModuleProvider="target">
+                                                <rect key="frame" x="106.66666666666666" y="84.000000000000028" width="132" height="132"/>
                                             </view>
                                         </subviews>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="300" id="RI-RINGBOX-H"/>
-                                            <constraint firstItem="RI-WALKRING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-WALKRING-CX"/>
-                                            <constraint firstItem="RI-WALKRING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-WALKRING-CY"/>
-                                            <constraint firstItem="RI-WALKRING" firstAttribute="width" constant="260" id="RI-WALKRING-W"/>
-                                            <constraint firstItem="RI-WALKRING" firstAttribute="height" constant="260" id="RI-WALKRING-H"/>
-                                            <constraint firstItem="RI-TASKSRING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-TASKSRING-CX"/>
-                                            <constraint firstItem="RI-TASKSRING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-TASKSRING-CY"/>
-                                            <constraint firstItem="RI-TASKSRING" firstAttribute="width" constant="196" id="RI-TASKSRING-W"/>
-                                            <constraint firstItem="RI-TASKSRING" firstAttribute="height" constant="196" id="RI-TASKSRING-H"/>
                                             <constraint firstItem="RI-CARERING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-CARERING-CX"/>
                                             <constraint firstItem="RI-CARERING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-CARERING-CY"/>
-                                            <constraint firstItem="RI-CARERING" firstAttribute="width" constant="132" id="RI-CARERING-W"/>
                                             <constraint firstItem="RI-CARERING" firstAttribute="height" constant="132" id="RI-CARERING-H"/>
+                                            <constraint firstItem="RI-CARERING" firstAttribute="width" constant="132" id="RI-CARERING-W"/>
+                                            <constraint firstAttribute="height" constant="300" id="RI-RINGBOX-H"/>
+                                            <constraint firstItem="RI-TASKSRING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-TASKSRING-CX"/>
+                                            <constraint firstItem="RI-TASKSRING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-TASKSRING-CY"/>
+                                            <constraint firstItem="RI-TASKSRING" firstAttribute="height" constant="196" id="RI-TASKSRING-H"/>
+                                            <constraint firstItem="RI-TASKSRING" firstAttribute="width" constant="196" id="RI-TASKSRING-W"/>
+                                            <constraint firstItem="RI-WALKRING" firstAttribute="centerX" secondItem="RI-RINGBOX" secondAttribute="centerX" id="RI-WALKRING-CX"/>
+                                            <constraint firstItem="RI-WALKRING" firstAttribute="centerY" secondItem="RI-RINGBOX" secondAttribute="centerY" id="RI-WALKRING-CY"/>
+                                            <constraint firstItem="RI-WALKRING" firstAttribute="height" constant="260" id="RI-WALKRING-H"/>
+                                            <constraint firstItem="RI-WALKRING" firstAttribute="width" constant="260" id="RI-WALKRING-W"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -1318,14 +1318,14 @@
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rpd-Ec-yzT">
-                                                <rect key="frame" x="89" y="64" width="23" height="41"/>
+                                                <rect key="frame" x="17" y="64" width="167" height="41"/>
                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="of 8,000 steps" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xb4-IR-3fJ">
-                                                <rect key="frame" x="52" y="113" width="99" height="17"/>
+                                                <rect key="frame" x="8" y="113" width="184" height="17"/>
                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                                                 <nil key="textColor"/>
@@ -1368,7 +1368,7 @@
                                         <color key="progressTintColor" name="PrimaryTeal"/>
                                         <color key="trackTintColor" name="AppBackground"/>
                                     </progressView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="0 of 25 possible from walking" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2fq-Js-bJl">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="0 of 25 possible from walking" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2fq-Js-bJl">
                                         <rect key="frame" x="92" y="77" width="167" height="15"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="12"/>
@@ -1386,40 +1386,19 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TFp-U7-a5K">
-                                <rect key="frame" x="204" y="686" width="167" height="80"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="0 min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dOt-nw-WKR">
-                                        <rect key="frame" x="60" y="21" width="48" height="22"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                                        <nil key="textColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Active time" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4IN-tz-YU8">
-                                        <rect key="frame" x="50" y="51" width="68" height="15"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="12"/>
-                                        <color key="textColor" name="SecondaryText"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </view>
                             <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rAs-EA-Z3C">
-                                <rect key="frame" x="21" y="686" width="173" height="80"/>
+                                <rect key="frame" x="21" y="686" width="350" height="80"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="0.0 mi" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AY4-4j-ibm">
-                                        <rect key="frame" x="60" y="21" width="53" height="22"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="0.0 mi" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AY4-4j-ibm">
+                                        <rect key="frame" x="8" y="19" width="334" height="22"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Distance" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0uB-Tx-SG6">
-                                        <rect key="frame" x="60" y="51" width="53" height="15"/>
+                                        <rect key="frame" x="149" y="49" width="53" height="15"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="12"/>
                                         <color key="textColor" name="SecondaryText"/>
@@ -1442,7 +1421,6 @@
                     <tabBarItem key="tabBarItem" title="Home" image="house" catalog="system" id="8cN-vL-eWV"/>
                     <navigationItem key="navigationItem" id="73Y-Ji-whc"/>
                     <connections>
-                        <outlet property="activeTimeCardView" destination="TFp-U7-a5K" id="ZaN-ex-r0f"/>
                         <outlet property="circularProgressView" destination="6d2-KU-wZH" id="Gv5-Yj-tn1"/>
                         <outlet property="distanceCardView" destination="rAs-EA-Z3C" id="njM-FU-F8V"/>
                         <outlet property="distanceLabel" destination="AY4-4j-ibm" id="1sV-pi-zTx"/>
@@ -1455,13 +1433,12 @@
                         <outlet property="remainingStepsLabel" destination="SRf-3Z-sNf" id="xgO-8K-aN8"/>
                         <outlet property="stepsCardView" destination="YDI-oy-D2o" id="v2T-Lg-B5y"/>
                         <outlet property="stepsLabel" destination="rpd-Ec-yzT" id="MiJ-Bc-ohV"/>
-                        <outlet property="timeLabel" destination="dOt-nw-WKR" id="s4I-2F-gsl"/>
                         <outlet property="titleLabel" destination="K15-An-0wj" id="W84-KL-xaV"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="kvO-Bj-r3Z" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="5385" y="200"/>
+            <point key="canvasLocation" x="5383.9694656488546" y="200"/>
         </scene>
         <!--Bath Time-->
         <scene sceneID="crd-6d-Ddg">
@@ -1479,14 +1456,14 @@
                                         <rect key="frame" x="105" y="38" width="150" height="150"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Scrub-a-dub-dub" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tw7-3N-PcH">
-                                        <rect key="frame" x="108" y="217" width="145" height="21"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Shake to Bathe" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tw7-3N-PcH">
+                                        <rect key="frame" x="119" y="217" width="123" height="21"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Shake your phone to begin bath time" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vTT-qY-icY">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Shake your phone to begin bath time" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vTT-qY-icY">
                                         <rect key="frame" x="61" y="246" width="238" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -1610,7 +1587,6 @@
         <image name="bag" catalog="system" width="128" height="128"/>
         <image name="calendar" catalog="system" width="128" height="107"/>
         <image name="cat.fill" catalog="system" width="128" height="102"/>
-        <image name="circle" catalog="system" width="128" height="123"/>
         <image name="dog.fill" catalog="system" width="128" height="100"/>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="house" catalog="system" width="128" height="104"/>

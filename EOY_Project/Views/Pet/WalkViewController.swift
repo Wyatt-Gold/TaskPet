@@ -18,12 +18,10 @@ class WalkViewController: UIViewController {
     @IBOutlet weak var goalLabel: UILabel!
     @IBOutlet weak var remainingStepsLabel: UILabel!
     @IBOutlet weak var happinessCardView: UIView!
-    @IBOutlet weak var activeTimeCardView: UIView!
     @IBOutlet weak var distanceCardView: UIView!
     @IBOutlet weak var happinessEarnedLabel: UILabel!
     @IBOutlet weak var happinessProgressView: UIProgressView!
     @IBOutlet weak var happinessDescriptionLabel: UILabel!
-    @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var distanceLabel: UILabel!
     @IBOutlet weak var pedometerStatusLabel: UILabel!
     
@@ -32,9 +30,6 @@ class WalkViewController: UIViewController {
     private let dailyStatsRepository = DailyStatsRepository()
     private var isSaving = false
     private var pendingSteps: Int?
-    private var activeSeconds: TimeInterval = 0
-    private var previousStepCount: Int?
-    private var previousStepTimestamp: Date?
     private var stepGoal = 8000
     private var petName = "Biscuit"
     private let maximumHappiness = 25
@@ -50,15 +45,16 @@ class WalkViewController: UIViewController {
 
         distanceCardView.layer.cornerRadius = 16
         distanceCardView.layer.masksToBounds = true
-
-        activeTimeCardView.layer.cornerRadius = 16
-        activeTimeCardView.layer.masksToBounds = true
         
-        displayWalkingData(steps: 0, distance: 0, activeTime: 0)
+        displayWalkingData(steps: 0, distance: 0)
         
         happinessEarnedLabel.text = "+0"
         happinessDescriptionLabel.text = "0 of 25 possible from walking"
         happinessProgressView.progress = 0
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
 
         Task {
             await loadData()
@@ -69,8 +65,6 @@ class WalkViewController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         pedometer.stopUpdates()
-        previousStepCount = nil
-        previousStepTimestamp = nil
     }
     
     private func loadData() async {
@@ -133,23 +127,25 @@ class WalkViewController: UIViewController {
 
             let steps = data.numberOfSteps.intValue
             let distance = data.distance?.doubleValue ?? 0
-            let activeTime = 0
+
+            print("Pedometer steps: \(steps)")
+            print("Pedometer distance: \(distance) meters")
 
             DispatchQueue.main.async {
                 self.updatePedometerStatus(isAvailable: true)
+
                 self.displayWalkingData(
                     steps: steps,
-                    distance: distance,
-                    activeTime: activeTime
+                    distance: distance
                 )
-                self.updateActiveTime(steps: steps)
+
                 self.saveWalkingProgress(steps: steps)
             }
         }
     }
     
-    private func displayWalkingData(steps: Int, distance: Double, activeTime: Int) {
-        stepsLabel.text = steps.formatted()
+    private func displayWalkingData(steps: Int, distance: Double) {
+        stepsLabel.text = "\(steps)"
         goalLabel.text = "of \(stepGoal.formatted()) steps"
 
         let remainingSteps = max(stepGoal - steps, 0)
@@ -159,8 +155,7 @@ class WalkViewController: UIViewController {
         circularProgressView.progress = min(progress, 1)
 
         let miles = distance / 1609.344
-        distanceLabel.text = String(format: "%.1f mi", miles)
-        timeLabel.text = "\(activeTime) min"
+        distanceLabel.text = String(format: "%.2f mi", miles)
     }
     
     private func showAlert(title: String, message: String) {
@@ -225,24 +220,6 @@ class WalkViewController: UIViewController {
         guard !todayStats.ringsClosed.walk else { return }
         todayStats.ringsClosed.walk = true
         await dailyStatsRepository.closeRingsAndAwardBonus(uid: uid, stats: &todayStats)
-    }
-    
-    private func updateActiveTime(steps: Int) {
-        let now = Date()
-
-        if let previousSteps = previousStepCount,
-           let previousTimestamp = previousStepTimestamp {
-            let elapsed = now.timeIntervalSince(previousTimestamp)
-            if steps > previousSteps && elapsed > 0 && elapsed <= 60 {
-                activeSeconds += elapsed
-            }
-        }
-
-        previousStepCount = steps
-        previousStepTimestamp = now
-
-        let minutes = Int(activeSeconds / 60)
-        timeLabel.text = "\(minutes) min"
     }
     
     private func updatePedometerStatus(isAvailable: Bool) {
