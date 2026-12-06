@@ -31,8 +31,11 @@ class ShopViewController: UIViewController {
 
     var points: Int { pet.points }
 
+    private var pointsColor: UIColor?
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        pointsColor = pointsLabel.textColor
 
         pointsLabel.layer.cornerRadius = 25
         pointsLabel.layer.masksToBounds = true
@@ -64,17 +67,12 @@ class ShopViewController: UIViewController {
 
     private func refreshLabels() {
         pointsLabel.text = "\(points) points"
+        pointsLabel.textColor = points < 0 ? .systemRed : pointsColor
         foodOwnLabel.text = "Currently own: \(foodCount)"
         waterOwnLabel.text = "Currently own: \(waterCount)"
         soapOwnLabel.text = "Currently own: \(soapCount)"
     }
 
-    private func persistPet() {
-        guard let uid = Auth.auth().currentUser?.uid else { return }
-        let pet = self.pet
-        Task { try? await petRepository.updatePet(uid: uid, pet: pet) }
-    }
-    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         Task {
@@ -89,14 +87,7 @@ class ShopViewController: UIViewController {
             preferredStyle: .alert)
 
         let yesAction = UIAlertAction(title: "Yes", style: .default) { alert in
-            if (self.points >= 30) {
-                self.pet.points -= 30
-                self.pet.foodCount += 1
-                self.refreshLabels()
-                self.persistPet()
-            } else {
-                self.makePopup()
-            }
+            self.purchase(item: "foodCount", cost: 30)
         }
         let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
         
@@ -113,14 +104,7 @@ class ShopViewController: UIViewController {
             preferredStyle: .alert)
 
         let yesAction = UIAlertAction(title: "Yes", style: .default) { alert in
-            if (self.points >= 10) {
-                self.pet.points -= 10
-                self.pet.waterCount += 1
-                self.refreshLabels()
-                self.persistPet()
-            } else {
-                self.makePopup()
-            }
+            self.purchase(item: "waterCount", cost: 10)
         }
         let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
         
@@ -137,14 +121,7 @@ class ShopViewController: UIViewController {
             preferredStyle: .alert)
 
         let yesAction = UIAlertAction(title: "Yes", style: .default) { alert in
-            if (self.points >= 20) {
-                self.pet.points -= 20
-                self.pet.soapCount += 1
-                self.refreshLabels()
-                self.persistPet()
-            } else {
-                self.makePopup()
-            }
+            self.purchase(item: "soapCount", cost: 20)
         }
         let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
         
@@ -154,6 +131,21 @@ class ShopViewController: UIViewController {
         present(controller, animated: true)
     }
     
+    private func purchase(item: String, cost: Int) {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        Task {
+            do {
+                try await petRepository.buy(uid: uid, item: item, cost: cost)
+            } catch let error as NSError where error.domain == PetRepository.notEnoughPoints.domain
+                                            && error.code == PetRepository.notEnoughPoints.code {
+                makePopup()
+            } catch {
+                print("Purchase failed: \(error)")
+            }
+            await loadPet()
+        }
+    }
+
     func makePopup() {
         let controller = UIAlertController(
             title: "Not enough points.",

@@ -149,6 +149,7 @@ class SettingsViewController: UIViewController {
 
     private func signOut() {
         try? AuthViewModel().signOut()
+        view.window?.overrideUserInterfaceStyle = .light
         let login = storyboard!.instantiateViewController(withIdentifier: "Login")
         view.window?.rootViewController = login
     }

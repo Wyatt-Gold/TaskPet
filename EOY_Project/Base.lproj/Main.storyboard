@@ -122,19 +122,6 @@
                                             <action selector="createAccountTapped:" destination="LG-VC" eventType="touchUpInside" id="LG-A2"/>
                                         </connections>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LG-FORGOTLINK">
-                                        <rect key="frame" x="0.0" y="385" width="345" height="44"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="44" id="LG-FORGOTLINKH"/>
-                                        </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                        <state key="normal" title="Forgot password?">
-                                            <color key="titleColor" name="PrimaryTeal"/>
-                                        </state>
-                                        <connections>
-                                            <action selector="forgotPasswordTapped:" destination="LG-VC" eventType="touchUpInside" id="LG-A3"/>
-                                        </connections>
-                                    </button>
                                 </subviews>
                             </stackView>
                         </subviews>

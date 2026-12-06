@@ -17,6 +17,7 @@ class LoadingViewController: UIViewController {
         super.viewDidAppear(animated)
         Task {
             let signedIn = viewModel.checkAuthState()
+            view.window?.overrideUserInterfaceStyle = .light
             if signedIn, let uid = Auth.auth().currentUser?.uid,
                let profile = try? await userRepository.fetchProfile(uid: uid) {
                 view.window?.overrideUserInterfaceStyle = profile.settings.darkMode ? .dark : .light

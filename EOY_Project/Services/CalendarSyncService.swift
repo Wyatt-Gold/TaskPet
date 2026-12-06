@@ -14,8 +14,9 @@ struct CalendarSyncService {
 
         // Repeating events give every occurrence the same eventIdentifier, so the key also
         // includes the start time. Keeping only the first occurrence per key guards duplicates.
+        let windowStart = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
         var events: [String: EKEvent] = [:]
-        for event in fetchUpcomingEvents() where events[key(for: event)] == nil {
+        for event in fetchUpcomingEvents(from: windowStart) where events[key(for: event)] == nil {
             events[key(for: event)] = event
         }
 
@@ -50,7 +51,9 @@ struct CalendarSyncService {
         }
 
         for (eventID, task) in calendarTasks where events[eventID] == nil {
-            if let id = task.id { try? await taskRepository.deleteTask(uid: uid, taskId: id) }
+            let isPast = (task.dueDate?.dateValue() ?? .distantPast) < windowStart
+            guard !isPast || task.dismissed == true, let id = task.id else { continue }
+            try? await taskRepository.deleteTask(uid: uid, taskId: id)
         }
     }
 
@@ -67,10 +70,8 @@ struct CalendarSyncService {
     }
 
     // Two weeks ahead, so repeating events do not flood the task list.
-    private func fetchUpcomingEvents() -> [EKEvent] {
-        let calendar = Calendar.current
-        let start = calendar.date(byAdding: .day, value: -1, to: Date())!
-        let end = calendar.date(byAdding: .day, value: 14, to: Date())!
+    private func fetchUpcomingEvents(from start: Date) -> [EKEvent] {
+        let end = Calendar.current.date(byAdding: .day, value: 14, to: Date())!
         // A store made before access was granted keeps returning no events, so use a fresh one each sync.
         let eventStore = EKEventStore()
         let predicate = eventStore.predicateForEvents(withStart: start, end: end, calendars: nil)

@@ -1,6 +1,6 @@
 import UIKit
 
-class SignUpViewController: UIViewController {
+class SignUpViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var displayNameField: UITextField!
     @IBOutlet weak var emailField: UITextField!
     @IBOutlet weak var passwordField: UITextField!
@@ -20,7 +20,36 @@ class SignUpViewController: UIViewController {
         errorLabel.isHidden = true
         activityIndicator.hidesWhenStopped = true
         activityIndicator.stopAnimating()
+
+        let tap = UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:)))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
+        for field in orderedFields {
+            field.delegate = self
+            field.returnKeyType = .next
+        }
+        confirmPasswordField.returnKeyType = .go
+
+        displayNameField.addAction(UIAction { [weak self] _ in
+            guard let field = self?.displayNameField, let text = field.text, text.count > 20 else { return }
+            field.text = String(text.prefix(20))
+        }, for: .editingChanged)
+
         bindViewModel()
+    }
+
+    private var orderedFields: [UITextField] {
+        [displayNameField, emailField, passwordField, confirmPasswordField]
+    }
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if let index = orderedFields.firstIndex(of: textField), index + 1 < orderedFields.count {
+            orderedFields[index + 1].becomeFirstResponder()
+        } else {
+            textField.resignFirstResponder()
+            signUpTapped(signUpButton)
+        }
+        return true
     }
 
     private func bindViewModel() {
@@ -41,7 +70,8 @@ class SignUpViewController: UIViewController {
 
     @IBAction func signUpTapped(_ sender: UIButton) {
         errorLabel.isHidden = true
-        guard let name = displayNameField.text, !name.isEmpty else {
+        let name = (displayNameField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else {
             return showError("Enter your name.")
         }
         guard let email = emailField.text, email.contains("@"), email.contains(".") else {

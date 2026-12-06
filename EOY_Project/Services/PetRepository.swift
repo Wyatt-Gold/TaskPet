@@ -35,6 +35,7 @@ struct PetRepository {
     func updatePet(uid: String, pet: Pet) async throws {
         var data = try Firestore.Encoder().encode(pet)
         data.removeValue(forKey: "name")
+        data.removeValue(forKey: "points")
         try await db.collection("users").document(uid).collection("pet").document("current").setData(data, merge: true)
     }
 
@@ -49,6 +50,33 @@ struct PetRepository {
         try await db.collection("users").document(uid).collection("pet").document("current")
             .updateData(["points": FieldValue.increment(Int64(delta))])
     }
+
+    func buy(uid: String, item: String, cost: Int) async throws {
+        let ref = db.collection("users").document(uid).collection("pet").document("current")
+        _ = try await db.runTransaction { transaction, errorPointer -> Any? in
+            let snapshot: DocumentSnapshot
+            do {
+                snapshot = try transaction.getDocument(ref)
+            } catch {
+                errorPointer?.pointee = error as NSError
+                return nil
+            }
+            let points = snapshot.data()?["points"] as? Int ?? 0
+            guard points >= cost else {
+                errorPointer?.pointee = Self.notEnoughPoints
+                return nil
+            }
+            transaction.updateData([
+                "points": FieldValue.increment(Int64(-cost)),
+                item: FieldValue.increment(Int64(1)),
+            ], forDocument: ref)
+            return nil
+        }
+    }
+
+    static let notEnoughPoints = NSError(domain: "PetRepository", code: 2, userInfo: [
+        NSLocalizedDescriptionKey: "Not enough points",
+    ])
 
     func completeBath(uid: String) async throws -> Pet {
         var pet = try await fetchPet(uid: uid)

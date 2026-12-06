@@ -82,7 +82,7 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
     private func loadTasks() async {
         guard let uid = Auth.auth().currentUser?.uid else { return }
         if let tasks = try? await taskRepository.fetchTasks(uid: uid) {
-            taskList = tasks
+            taskList = tasks.filter { $0.dismissed != true }
             reloadList()
             await saveTaskStats()
         }
@@ -169,13 +169,14 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
     private func buildSections() {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
-        var overdue: [TaskItem] = [], noDate: [TaskItem] = [], earlier: [TaskItem] = []
+        var overdue: [TaskItem] = [], noDate: [TaskItem] = [], completed: [TaskItem] = []
         var byDay: [Date: [TaskItem]] = [:]
         for task in taskList {
+            if task.completed { completed.append(task); continue }
             guard let due = task.dueDate?.dateValue() else { noDate.append(task); continue }
             let day = calendar.startOfDay(for: due)
             if day < today {
-                if task.completed { earlier.append(task) } else { overdue.append(task) }
+                overdue.append(task)
             } else {
                 byDay[day, default: []].append(task)
             }
@@ -185,7 +186,7 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
             result.append((title: dayTitle(day), tasks: byDay[day]!))
         }
         result.append((title: "No date", tasks: noDate))
-        result.append((title: "Completed earlier", tasks: earlier))
+        result.append((title: "Completed", tasks: completed))
         sections = result.filter { !$0.tasks.isEmpty }
     }
 
@@ -322,11 +323,16 @@ class HomeViewController: UIViewController, UITableViewDelegate,UITableViewDataS
         let task = sections[indexPath.section].tasks[indexPath.row]
         taskList.removeAll { $0.id == task.id }
         reloadList()
-        if let uid = Auth.auth().currentUser?.uid, let taskId = task.id {
-            Task {
+        guard let uid = Auth.auth().currentUser?.uid, let taskId = task.id else { return }
+        Task {
+            if task.source == "calendar" {
+                var hidden = task
+                hidden.dismissed = true
+                try? await taskRepository.updateTask(uid: uid, task: hidden)
+            } else {
                 try? await taskRepository.deleteTask(uid: uid, taskId: taskId)
-                await saveTaskStats()
             }
+            await saveTaskStats()
         }
     }
 

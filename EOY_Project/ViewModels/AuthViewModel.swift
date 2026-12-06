@@ -5,7 +5,6 @@ final class AuthViewModel {
     var onError: ((String) -> Void)?
     var onSignInSuccess: (() -> Void)?
     var onSignUpSuccess: (() -> Void)?
-    var onPasswordResetSent: (() -> Void)?
 
     private let userRepository = UserRepository()
 
@@ -39,17 +38,6 @@ final class AuthViewModel {
         }
     }
 
-    func sendPasswordReset(email: String) async {
-        onLoadingChange?(true)
-        defer { onLoadingChange?(false) }
-        do {
-            try await Auth.auth().sendPasswordReset(withEmail: email)
-            onPasswordResetSent?()
-        } catch {
-            onError?(friendlyMessage(for: error))
-        }
-    }
-
     func signOut() throws {
         try Auth.auth().signOut()
     }
@@ -59,10 +47,10 @@ final class AuthViewModel {
             return "Something went wrong. Please try again."
         }
         switch code {
-        case .wrongPassword, .invalidCredential:
-            return "Incorrect password. Try again."
-        case .userNotFound:
-            return "No account found with that email."
+        case .wrongPassword, .invalidCredential, .userNotFound:
+            return "Email or password is incorrect."
+        case .invalidEmail:
+            return "Enter a valid email address."
         case .emailAlreadyInUse:
             return "That email is already registered."
         case .weakPassword:

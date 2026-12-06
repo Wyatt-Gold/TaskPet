@@ -1,6 +1,7 @@
 import UIKit
+import FirebaseAuth
 
-class LoginViewController: UIViewController {
+class LoginViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var emailField: UITextField!
     @IBOutlet weak var passwordField: UITextField!
     @IBOutlet weak var errorLabel: UILabel!
@@ -8,6 +9,7 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
 
     private let viewModel = AuthViewModel()
+    private let userRepository = UserRepository()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -18,7 +20,26 @@ class LoginViewController: UIViewController {
         errorLabel.isHidden = true
         activityIndicator.hidesWhenStopped = true
         activityIndicator.stopAnimating()
+
+        let tap = UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing(_:)))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
+        emailField.delegate = self
+        passwordField.delegate = self
+        emailField.returnKeyType = .next
+        passwordField.returnKeyType = .go
+
         bindViewModel()
+    }
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if textField == emailField {
+            passwordField.becomeFirstResponder()
+        } else {
+            textField.resignFirstResponder()
+            loginTapped(loginButton)
+        }
+        return true
     }
 
     private func bindViewModel() {
@@ -31,11 +52,18 @@ class LoginViewController: UIViewController {
             self?.errorLabel.isHidden = false
         }
         viewModel.onSignInSuccess = { [weak self] in
-            self?.goTo(identifier: "Home")
+            Task { await self?.applyThemeAndGoHome() }
         }
-        viewModel.onPasswordResetSent = { [weak self] in
-            self?.showAlert(title: "Check your email", message: "A password reset link has been sent.")
+    }
+
+    private func applyThemeAndGoHome() async {
+        var darkMode = false
+        if let uid = Auth.auth().currentUser?.uid,
+           let profile = try? await userRepository.fetchProfile(uid: uid) {
+            darkMode = profile.settings.darkMode
         }
+        view.window?.overrideUserInterfaceStyle = darkMode ? .dark : .light
+        goTo(identifier: "Home")
     }
 
     @IBAction func loginTapped(_ sender: UIButton) {
@@ -55,25 +83,8 @@ class LoginViewController: UIViewController {
         present(signUpVC, animated: true)
     }
 
-    @IBAction func forgotPasswordTapped(_ sender: UIButton) {
-        let alert = UIAlertController(title: "Reset Password", message: "Enter your email address.", preferredStyle: .alert)
-        alert.addTextField { $0.placeholder = "Email"; $0.keyboardType = .emailAddress }
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Send", style: .default) { [weak self] _ in
-            guard let email = alert.textFields?.first?.text, !email.isEmpty else { return }
-            Task { await self?.viewModel.sendPasswordReset(email: email) }
-        })
-        present(alert, animated: true)
-    }
-
     private func goTo(identifier: String) {
         let next = storyboard!.instantiateViewController(withIdentifier: identifier)
         view.window?.rootViewController = next
-    }
-
-    private func showAlert(title: String, message: String) {
-        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        present(alert, animated: true)
     }
 }
